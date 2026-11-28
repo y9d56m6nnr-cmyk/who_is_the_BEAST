@@ -1,0 +1,3242 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WHO IS THE BEAST (BETA MK.64)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --espresso-bg: #16100c;
+      --espresso-panel: #231812;
+      --cream-paper: #f7f0e1;
+      --cream-card: #fcf8ef;
+      --cream-sub: #ede2ce;
+      --ink-main: #221711;
+      --ink-muted: #685444;
+      --crimson: #8f2222;
+      --crimson-dark: #681414;
+      --gold: #a67226;
+      --emerald: #1f5c44;
+      --border-tan: #cbb89d;
+      --shadow-deep: 0 12px 28px rgba(0, 0, 0, 0.58);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at top, #291c15 0%, var(--espresso-bg) 100%);
+      color: var(--ink-main);
+      font-family: 'Gowun Batang', serif;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    button, input {
+      font-family: 'Gowun Batang', serif;
+      touch-action: manipulation;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    button * {
+      pointer-events: none;
+    }
+
+    /* Screen Isolation */
+    .screen {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .screen:not(.active) {
+      display: none !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+      z-index: -1 !important;
+    }
+
+    #title-screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+      z-index: 10;
+    }
+
+    #game-screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 10;
+    }
+
+    #ending-screen.active {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow-y: auto;
+      z-index: 20;
+    }
+
+    /* Punched Cream Binder */
+    .binder-shell {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      background: var(--cream-paper);
+      border: 2px solid #8a7358;
+      border-radius: 18px;
+      box-shadow: var(--shadow-deep);
+      padding: 16px 15px 16px 30px;
+      color: var(--ink-main);
+    }
+
+    .binder-shell::before {
+      content: "";
+      position: absolute;
+      left: 9px;
+      top: 16px;
+      bottom: 16px;
+      width: 12px;
+      background-image: radial-gradient(circle, #2a1d15 5px, transparent 6px);
+      background-size: 12px 32px;
+      background-repeat: repeat-y;
+      opacity: 0.78;
+      pointer-events: none;
+    }
+
+    .title-card {
+      text-align: center;
+      max-height: calc(100dvh - 24px);
+      overflow-y: auto;
+    }
+
+    .top-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .ver-pill {
+      padding: 2px 9px;
+      border-radius: 7px;
+      border: 1.5px solid var(--crimson);
+      color: var(--crimson);
+      background: #fff8f6;
+      font-family: 'Nanum Pen Script', cursive;
+      font-size: 16px;
+      line-height: 1.1;
+    }
+
+    .stamp-badge {
+      display: inline-block;
+      padding: 3px 12px;
+      border-radius: 999px;
+      background: var(--crimson);
+      color: #fff9f2;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+    }
+
+    .main-title {
+      margin: 6px 0 2px;
+      font-size: clamp(24px, 6.4vw, 32px);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: #1f140e;
+      text-align: center;
+    }
+
+    .main-title span {
+      color: var(--crimson);
+    }
+
+    .sub-tagline {
+      font-family: 'Nanum Pen Script', cursive;
+      font-size: 21px;
+      color: var(--crimson);
+      margin: 0 0 8px;
+      text-align: center;
+    }
+
+    .intro-box {
+      background: var(--cream-card);
+      border: 1px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 9px 11px;
+      margin-bottom: 9px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--ink-main);
+      text-align: center;
+    }
+
+    .form-section {
+      background: var(--cream-card);
+      border: 1px solid var(--border-tan);
+      border-radius: 13px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+      text-align: center;
+    }
+
+    .text-input {
+      width: 100%;
+      max-width: 250px;
+      margin: 0 auto;
+      display: block;
+      padding: 7px 10px;
+      border-radius: 10px;
+      border: 1.5px solid #bfa98c;
+      background: #fffdf9;
+      color: var(--ink-main);
+      font-size: 14px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #bfa98c;
+      background: #f3eadb;
+      color: var(--ink-main);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .pill-btn.selected {
+      background: var(--crimson);
+      border-color: var(--crimson-dark);
+      color: #fff9f2;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 10px 14px;
+      border-radius: 11px;
+      border: 1.5px solid transparent;
+      font-size: 13.5px;
+      font-weight: 700;
+    }
+
+    .btn:active, .pill-btn:active, .nav-tab:active, .iv-choice-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-primary {
+      background: linear-gradient(180deg, #9d2828 0%, #741818 100%);
+      border-color: #541010;
+      color: #fff9f2;
+      box-shadow: 0 4px 12px rgba(116, 24, 24, 0.35);
+    }
+
+    .btn-cream {
+      background: #f5ede0;
+      border-color: #bfa98c;
+      color: var(--ink-main);
+    }
+
+    .btn-emerald {
+      background: linear-gradient(180deg, #286e53 0%, #1b4d3a 100%);
+      border-color: #133829;
+      color: #f6fffb;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 9px;
+    }
+
+    /* Fixed Top & Bottom Bars */
+    .top-bar {
+      width: 100%;
+      max-width: 540px;
+      background: var(--espresso-panel);
+      border-bottom: 1.5px solid #594331;
+      padding: 8px 10px;
+      color: #f5ebd9;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .phase-badge {
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .phase-day { background: #a87528; color: #fffaf0; }
+    .phase-evening { background: #8f2222; color: #fff5f5; }
+    .phase-night { background: #2d3559; color: #eef2ff; }
+
+    .hud-pill {
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: #33231a;
+      border: 1px solid #5a4332;
+      font-size: 11px;
+      font-weight: 700;
+      color: #ebd9be;
+      white-space: nowrap;
+    }
+
+    .util-btn {
+      padding: 4px 8px;
+      border-radius: 7px;
+      border: 1px solid #6b523d;
+      background: #36251c;
+      color: #f3e4cd;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .util-btn.accent {
+      background: #8f2222;
+      border-color: #b83b3b;
+      color: #fff;
+    }
+
+    .game-body {
+      width: 100%;
+      max-width: 540px;
+      flex: 1;
+      overflow-y: auto;
+      padding: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .game-binder {
+      min-height: 100%;
+      padding: 14px 13px 18px 28px;
+    }
+
+    .bottom-nav {
+      width: 100%;
+      max-width: 540px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      background: var(--espresso-panel);
+      border-top: 1.5px solid #594331;
+      padding: 7px 8px;
+      flex-shrink: 0;
+      z-index: 15;
+    }
+
+    .nav-tab {
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid #543e2e;
+      background: #2f2018;
+      color: #d6c3ab;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .nav-tab.active {
+      background: var(--cream-paper);
+      color: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .box-cream-sub {
+      background: var(--cream-card);
+      border: 1px solid var(--border-tan);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 9px;
+    }
+
+    .student-card {
+      background: var(--cream-card);
+      border: 1.5px solid #cbb89d;
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+    }
+
+    .aff-bar-bg {
+      width: 100%;
+      height: 7px;
+      background: #e2d4be;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .aff-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b84242 0%, #8f2222 100%);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .tag-badge {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 10.5px;
+      font-weight: 700;
+      margin-left: 4px;
+      vertical-align: middle;
+    }
+
+    .tag-caution { background: #fce8c3; color: #8c5308; border: 1px solid #e0b467; }
+    .tag-isolated { background: #e3e7f5; color: #28366b; border: 1px solid #9aa8d6; }
+    .tag-beast { background: #f9d7d7; color: #8a1616; border: 1px solid #d98282; }
+    .tag-cured { background: #d6f0e4; color: #16593d; border: 1px solid #7cc2a3; }
+    .tag-panic { background: #3b1717; color: #ffd6d6; border: 1px solid #8f2222; }
+
+    /* Modal Backdrop */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 8, 6, 0.78);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 50;
+    }
+
+    .modal-backdrop:not(.open) {
+      display: none !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+      z-index: -1 !important;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 500px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: var(--cream-paper);
+      border: 2px solid #8a7358;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-deep);
+      color: var(--ink-main);
+    }
+
+    .iv-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      margin: 9px 0;
+    }
+
+    .iv-tab-btn {
+      padding: 8px;
+      border-radius: 10px;
+      border: 1.5px solid #bfa98c;
+      background: #ebe0cc;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .iv-tab-btn.active {
+      background: var(--crimson);
+      border-color: var(--crimson-dark);
+      color: #fff;
+    }
+
+    .iv-quote-box {
+      background: #fffdf8;
+      border: 1.5px solid #cbb89d;
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+
+    .iv-choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1.5px solid #bfa98c;
+      background: #f6ede0;
+      color: var(--ink-main);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .iv-warn-box {
+      background: #fdf3dc;
+      border: 1.5px solid #d9a94e;
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #5c3c09;
+      margin-bottom: 10px;
+    }
+
+    .toast-msg {
+      position: fixed;
+      top: 56px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(24, 15, 11, 0.96);
+      color: #fff6e8;
+      border: 1.5px solid #b88a44;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 90;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      max-width: 92vw;
+      text-align: center;
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div id="toastBox" class="toast-msg"></div>
+
+  <!-- SINGLE CENTERED TITLE SCREEN -->
+  <section id="title-screen" class="screen active">
+    <div class="binder-shell title-card">
+      <div class="top-meta-row">
+        <span>AGENT DOSSIER // CASE-07</span>
+        <span class="ver-pill">BETA MK.64</span>
+      </div>
+
+      <div class="stamp-badge">TOP SECRET · 비스트 토벌국 특수임무수첩</div>
+      <h1 class="main-title">WHO IS THE <span>BEAST</span></h1>
+      <p class="sub-tagline">“일곱 명의 학생, 단 한 명의 인간… 그리고 7일째의 밤.”</p>
+
+      <div class="intro-box">
+        비스트에게 잠식된 세계. 생존자 1명이 숨어 있다는 시골 학교에 <b>신임 교사</b>로 위장 잠입했습니다.<br />
+        매일 깨어나는 비스트의 징후를 추리해 격리하고, <b>최종일</b>에 깊은 신뢰를 쌓아 함께 탈출하십시오.
+      </div>
+
+      <div class="form-section">
+        <label class="form-label" for="agentNameInput">잠입 교원 위장 성명 (기본: 엘리즈)</label>
+        <input id="agentNameInput" class="text-input" type="text" maxlength="12" value="엘리즈" placeholder="엘리즈" />
+      </div>
+
+      <div class="form-section">
+        <span class="form-label">요원 성별 등록</span>
+        <div class="pill-row">
+          <button type="button" id="genderBtnF" class="pill-btn selected" onclick="window.setGender('F')">여성 (교사)</button>
+          <button type="button" id="genderBtnM" class="pill-btn" onclick="window.setGender('M')">남성 (교사)</button>
+        </div>
+      </div>
+
+      <div class="form-section">
+        <span class="form-label">조사 난이도 선택</span>
+        <div class="pill-row">
+          <button type="button" id="diffBtnEasy" class="pill-btn" onclick="window.setDiff('쉬움')">쉬움</button>
+          <button type="button" id="diffBtnNormal" class="pill-btn selected" onclick="window.setDiff('보통')">보통</button>
+          <button type="button" id="diffBtnHard" class="pill-btn" onclick="window.setDiff('어려움')">어려움</button>
+        </div>
+        <div id="diffDescBox" style="font-size:11.5px; color:#685444; margin-top:6px; line-height:1.45;">
+          1일차 대화 7회·조사 3회(전체 단서) / 2일차~ 대화 3회·조사 2회(장소 제외 단서 1종)
+        </div>
+      </div>
+
+      <div class="form-section">
+        <span class="form-label">특수 암호 입력</span>
+        <div class="pill-row">
+          <input id="secretCodeInput" class="text-input" style="max-width:170px; margin:0;" type="text" maxlength="12" placeholder="암호 입력" />
+          <button type="button" class="btn btn-cream btn-sm" onclick="window.applySecretCode()">확인</button>
+        </div>
+        <div id="activeCodeBadges" class="pill-row" style="margin-top:7px;"></div>
+      </div>
+
+      <div style="display:flex; flex-direction:column; gap:7px; align-items:center; margin-top:4px;">
+        <button type="button" class="btn btn-primary" style="width:100%; max-width:300px; padding:11px;" onclick="window.startNewGame()">조사 개시 (새 게임)</button>
+        <div class="pill-row" style="width:100%; max-width:300px;">
+          <button type="button" class="btn btn-cream" style="flex:1;" onclick="window.openSaveLoadModal(false)">저장 불러오기</button>
+          <button type="button" class="btn btn-cream" style="flex:1;" onclick="window.openRulesModal()">규칙 설명</button>
+        </div>
+        <button type="button" id="titleBonusBtn" class="btn btn-emerald" style="display:none; width:100%; max-width:300px;" onclick="window.openBonusModal()">[특전 및 엔딩 도감]</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- GAME SCREEN -->
+  <section id="game-screen" class="screen">
+    <header id="topStatusBar" class="top-bar"></header>
+    <main class="game-body">
+      <div id="binderMainContent" class="binder-shell game-binder"></div>
+    </main>
+    <nav class="bottom-nav">
+      <button type="button" id="tabBtnRoster" class="nav-tab active" onclick="window.setTab('roster')">01 학생 명부</button>
+      <button type="button" id="tabBtnSearch" class="nav-tab" onclick="window.setTab('search')">02 교내 조사</button>
+      <button type="button" id="tabBtnLab" class="nav-tab" onclick="window.setTab('lab')">03 추리 수첩</button>
+      <button type="button" id="tabBtnEvening" class="nav-tab" onclick="window.setTab('evening')">04 저녁/격리</button>
+    </nav>
+  </section>
+
+  <!-- ENDING SCREEN -->
+  <section id="ending-screen" class="screen">
+    <div id="endingContent" class="binder-shell title-card" style="text-align:left;"></div>
+  </section>
+
+  <!-- MODAL -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="if(event.target===this) window.closeModal()">
+    <div id="modalContent" class="modal-card"></div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var SLOTS_KEY = 'WITB_MK64_SLOTS';
+      var META_KEY = 'WITB_MK64_META';
+      var BASE_IDS = ['sanghyun', 'anshin', 'xinlong', 'sangwon', 'arno', 'junseo', 'leo'];
+
+      var CHAR_DB = {
+        sanghyun: {
+          id: 'sanghyun', name: '상현', grade: '1학년', club: '제과제빵부', loc: '기가실',
+          beast: '지박령', soulColor: '푸른 영혼 (창백한 청백색)', attackType: '물리 공격 (냉기 결박 및 그림자 잠식)',
+          likes: ['딸기 생크림빵', '치즈케이크'],
+          abilityTitle: '따뜻한 제빵사의 온기', abilityDesc: '선물 전달 시 호감도 상승폭이 +5% 추가됩니다.',
+          tellHint: '“어라… 창문도 닫혀 있는데 지금 유독 좀 추운 것 같지 않아요, 선생님?”'
+        },
+        anshin: {
+          id: 'anshin', name: '안신', grade: '2학년', club: '체육부', loc: '체육관',
+          beast: '강시', soulColor: '붉은 영혼 (탁한 황토빛 적색)', attackType: '물리 공격 (괴력 돌진 및 부적 봉인)',
+          likes: ['에너지바', '초코우유'],
+          abilityTitle: '침착한 페이스메이커', abilityDesc: '낮 대화 시 기본 호감도 효율이 소폭 상승합니다.',
+          tellHint: '“으음… 오늘따라 몸이 좀 뻣뻣한 것 같네요, 선생님. 스트레칭을 덜 했나…”'
+        },
+        xinlong: {
+          id: 'xinlong', name: '씬롱', grade: '1학년', club: '기상관측반', loc: '옥상 계단',
+          beast: '늑대인간', soulColor: '붉은 영혼 (선명한 적호박색)', attackType: '물리 공격 (야수화 급습 및 발톱 할퀴기)',
+          likes: ['딸기 우유', '카라멜 마키아토'],
+          abilityTitle: '세심한 배려심', abilityDesc: '격리 및 야간 진정 성공률이 소폭 올라집니다.',
+          tellHint: '“오늘 보름달이 뜨는 것 같아서 왠지는 모르겠지만… 하울링하고 싶어져요, 선생님.”'
+        },
+        sangwon: {
+          id: 'sangwon', name: '상원', grade: '2학년', club: '도서부', loc: '도서관',
+          beast: '마녀', soulColor: '푸른 영혼 (짙은 자수정 남청색)', attackType: '마력 공격 (주술 연소 및 환각 결계)',
+          likes: ['얼그레이 티백', '다크 초콜릿'],
+          abilityTitle: '고서 해독 안목', abilityDesc: '도서관 및 연구실 단서 발견 확률이 높아집니다.',
+          tellHint: '“……테네브리스 녹스… 어, 방금 제가 무슨 어둠의 주문 같은 말을 했나요, 선생님?”'
+        },
+        arno: {
+          id: 'arno', name: '아르노', grade: '2학년', club: '미술부', loc: '미술실',
+          beast: '악마', soulColor: '붉은 영혼 (선혈빛 진홍색)', attackType: '마력 공격 (그림자 계약 및 정신 교란)',
+          likes: ['블루베리 타르트', '포도 주스'],
+          abilityTitle: '섬세한 색채 감각', abilityDesc: '영혼 색상 및 현장 흔적 단서를 더 선명하게 포착합니다.',
+          tellHint: '“후훗… 선생님 뒤에 그림자 밟기 장난이라도 치면 깜짝 놀라시겠죠?”'
+        },
+        junseo: {
+          id: 'junseo', name: '준서', grade: '3학년', club: '학생회', loc: '학생회실',
+          beast: '구미호', soulColor: '푸른 영혼 (일렁이는 여우불 청금색)', attackType: '마력 공격 (매혹 현혹 및 여우불 화상)',
+          likes: ['유자차', '치즈케이크'],
+          abilityTitle: '학생회장의 통솔력', abilityDesc: '학생들의 동선 파악과 저녁 지목 신뢰도가 안정됩니다.',
+          tellHint: '“선생님… 오늘따라 눈을 뗄 수가 없네요. 조금 더 가까이 오셔도 괜찮은데…”'
+        },
+        leo: {
+          id: 'leo', name: '리오', grade: '3학년', club: '방송부', loc: '방송실',
+          beast: '뱀파이어', soulColor: '붉은 영혼 (차가운 심홍빛 와인색)', attackType: '마력 공격 (흡혈 마비 및 야간 은신 습격)',
+          likes: ['치즈케이크', '다크 초콜릿'],
+          abilityTitle: '심야 방송 감청', abilityDesc: '야간 순찰 및 복도 이상 징후 포착 확률이 높아집니다.',
+          tellHint: '“햇살이 좀 눈부시네요, 선생님… 저는 저쪽 커튼 뒤 어두운 구석에 좀 들어가 있을게요.”'
+        },
+        geonwoo: {
+          id: 'geonwoo', name: '건우', grade: '3학년', club: '보건위원회', loc: '보건실',
+          beast: '인간 (특수 조력자)', soulColor: '맑은 백옥빛', attackType: '해당 없음',
+          likes: ['얼그레이 티백', '유자차'],
+          abilityTitle: '보건실 응급 조제', abilityDesc: '해독제 연구 및 제조 진행도를 추가로 보조합니다.',
+          tellHint: '“시약 비율을 다시 점검해 두었습니다, 선생님.”'
+        }
+      };
+
+      var GIFT_POOL = [
+        '딸기 생크림빵', '치즈케이크', '에너지바', '초코우유', '딸기 우유',
+        '카라멜 마키아토', '얼그레이 티백', '다크 초콜릿', '블루베리 타르트', '포도 주스', '유자차'
+      ];
+
+      var SEARCH_LOCATIONS = [
+        { id: 'homeec', name: '기가실', desc: '오븐과 식재료 보관함이 놓인 조리 실습실' },
+        { id: 'gym', name: '체육관', desc: '체육 도구 창고와 라커룸이 이어진 넓은 강당' },
+        { id: 'rooftop', name: '옥상 계단', desc: '기상 관측 장비와 낡은 철문이 있는 계단참' },
+        { id: 'library', name: '도서관', desc: '오래된 민속학 서적과 고문서가 꽂힌 서가' },
+        { id: 'art', name: '미술실', desc: '이젤과 물감 통, 천으로 덮인 석고상이 있는 교실' },
+        { id: 'council', name: '학생회실', desc: '전교생 신상 기록부와 출입 일지가 보관된 방' },
+        { id: 'broadcast', name: '방송실', desc: '암막 커튼이 쳐진 음향 조정실과 녹음 부스' }
+      ];
+
+      /* =====================================================================
+         STRICT OBJECT-VALIDATED Q&A BUILDER ({ q, opts: [{ t, r, d }, ...] })
+         Minimum 8 distinct, pure spoken Q&A scenarios per bracket & character!
+         ===================================================================== */
+      var CHAR_CONTENT = {
+        sanghyun: {
+          agaFirst: {
+            q: '“……누, 누구세요…? ……여긴 제 기가실인데… 낯선 사람 오면 무섭단 말이에요, 선생님…”',
+            opts: [
+              { t: '“무서워하지 마, 상현아. 새로 온 선생님이란다. 따뜻하게 해줄게.”', r: '“……선생님…? ……목소리가 따뜻해서 조금 안심돼요… 도망 안 갈게요.”', d: 8 },
+              { t: '“네가 좋아하는 딸기 생크림빵 이야기도 같이 하자.”', r: '“……빵…? ……그 단어 들으니까 왠지 배고프고 마음이 놓여요, 선생님.”', d: 6 },
+              { t: '“겁먹지 말고 똑바로 서서 대답해.”', r: '“……흐윽, 무서워요… 가까이 오지 마세요, 선생님…”', d: -3 }
+            ]
+          },
+          h0: [
+            '선생님, 저는 1학년 제과제빵부 상현이에요! 방금 오븐 예열 끝났는데 반가워서 말이 막 쏟아지네요!',
+            '처음 뵙는데도 왠지 금방 친해질 것 같아요, 선생님! 저 원래 강아지처럼 사람 잘 따른다는 소리 많이 듣거든요!',
+            '선생님, 아침은 꼭 챙겨 드셨어요? 저는 배고프면 기운이 쭉 빠져서 빵이라도 꼭 먹어야 해요!',
+            '기가실 위치 헷갈리시면 언제든 저 부르세요, 선생님! 복도 끝에서도 바로 달려올 자신 있어요!',
+            '1학년이라 아직 서툰 점도 많지만, 부지런히 움직이는 건 누구보다 자신 있어요, 선생님!',
+            '선생님 오신 덕분에 삭막하던 교무실 복도에 따뜻한 공기가 도는 것 같아요!',
+            '저는 혼자 조용히 있는 것보다 이렇게 마주 보고 수다 떠는 게 백 배는 더 좋아요, 선생님!',
+            '오늘 하루도 힘차게 시작해 봐요, 선생님! 제가 옆에서 든든하게 응원할게요!'
+          ],
+          h1: [
+            '저는 폭신폭신한 딸기 생크림빵이랑 진한 치즈케이크를 세상에서 제일 좋아해요, 선생님!',
+            '오븐에서 갓 구운 식빵 찢을 때 모락모락 피어오르는 김 보면 하루 스트레스가 다 녹아요, 선생님!',
+            '선생님은 달콤한 디저트 좋아하세요? 제가 선생님 입맛에 딱 맞는 특제 레시피 연구해 볼게요!',
+            '비 오는 날 창가에서 따뜻한 우유 한 잔이랑 스콘 먹는 게 제 최고의 소확행이에요, 선생님!',
+            '맛있는 음식을 혼자 먹는 것보다 소중한 사람이랑 나눠 먹을 때 두 배로 맛있어지잖아요, 선생님!',
+            '제과제빵부 실습실에 밀가루 묻히면서 웃고 떠드는 시간이 제겐 제일 소중한 추억이에요, 선생님!',
+            '선생님이랑 얘기하다 보면 시간이 너무 빨리 가요! 다음엔 티타임도 같이 가져요, 선생님!',
+            '주말마다 동네 유명한 빵집 투어 다니는 게 제 유일한 취미였어요, 선생님!'
+          ],
+          h2: [
+            '선생님… 낮에는 일부러 더 밝게 웃으려고 하는데, 밤이 되면 혼자 남겨질까 봐 손끝이 차가워져요…',
+            '만약 저까지 이상해져서 선생님을 다치게 하면 어떡하죠? 그게 제일 무서워서 잠이 안 와요, 선생님…',
+            '다들 제 밝은 모습만 좋아하니까, 사실은 저도 무섭고 떨린다는 말을 꺼내기가 너무 어려웠어요, 선생님.',
+            '기가실 불이 꺼지고 적막이 찾아오면, 이 학교에 영원히 갇혀버릴 것만 같아서 숨이 막혀요, 선생님.',
+            '내일 아침에 눈을 떴을 때 친한 친구 자리가 비어 있을까 봐 매일 밤 이불 속에서 기도해요, 선생님.',
+            '선생님께서 혹시 저를 의심하시게 될까 봐, 혼자 조용히 속앓이를 많이 했어요…',
+            '겉으로는 씩씩한 척해도 사실 저는 외로움을 정말 많이 타는 편이에요, 선생님…',
+            '우리가 정말 이 어두운 학교에서 무사히 빠져나갈 수 있을까요, 선생님?'
+          ],
+          h3: [
+            '선생님! 여기 나가면 제일 먼저 햇살 가득한 빵집을 열어서 선생님께 1호 케이크를 대접할 거예요!',
+            '탈출하고 나면 선생님이랑 바닷가 산책하면서 맛있는 길거리 음식 전부 사 먹고 싶어요, 선생님!',
+            '학교 밖으로 나가도 저 잊지 않으실 거죠? 매일 안부 연락드려도 귀찮아하지 않으실 거죠, 선생님?',
+            '간판 이름도 선생님과 함께 정하고 싶어요! 세상에서 가장 따뜻한 베이커리로 만들 거예요, 선생님!',
+            '선생님이 제 손을 잡아주셨기 때문에 끝까지 버틸 수 있었어요. 정말 감사해요, 선생님!',
+            '평생 선생님 곁에서 든든하고 다정한 제자로 남고 싶어요, 선생님!',
+            '저 교문을 나서는 순간, 그동안 참았던 눈물이 한꺼번에 쏟아질 것 같아요, 선생님!',
+            '선생님과 함께라면 그 어떤 내일이 와도 두렵지 않아요! 끝까지 함께 걸어가요, 선생님!'
+          ],
+          b0: [
+            '……가까이 오지 마. ……살아 있는 온기… 거슬려.',
+            '……내 구역이야. ……발소리 내지 마.',
+            '……먹잇감 주제에… 왜 도망 안 가?',
+            '……숨소리 들려. ……시끄러워.',
+            '……차가워. ……만지면 얼어붙을 거야.',
+            '……혼자 두면… 더 차가워져. ……근데… 오지 마.',
+            '……눈 마주치지 마. ……배고파지니까.',
+            '……빨리 나가. ……참는 것도 한계야.'
+          ],
+          b1: [
+            '……지박령의 냉기, 신기해? ……손끝만 스쳐도 서리가 내려.',
+            '……그림자 속으로 숨으면… 아무도 날 못 찾아.',
+            '……원래 말 많았는데… 지금은 귀찮아. ……네가 대신 떠들어.',
+            '……밤이 되면… 냉기가 더 세져. ……조금… 외로워.',
+            '……네 심장 소리… 따뜻해서 자꾸 신경 쓰여.',
+            '……불 꺼진 복도에서도 난 네 발소리 다 구분해.',
+            '……찬 바람 부는 거… 원래 싫어했는데 지금은 익숙해.',
+            '……내일도… 또 올 거야? ……안 오면… 서운할지도.'
+          ],
+          b2: [
+            '……왜 변했냐고? ……혼자 남겨지는 게 너무 추워서… 어둠이 날 삼켰어.',
+            '……예전엔 뭔가 굽고 웃었던 것 같은데… 지금은 그냥 춥고 외로워.',
+            '……다른 애들한테 가지 마. ……나 혼자 두면… 너무 외롭단 말이야.',
+            '……손끝이 시려. ……네 손… 잠깐만 빌려줘.',
+            '……네가 오면… 차가운 방이 조금 따뜻해져.',
+            '……외로움 타는 거… 티 내기 싫은데 자꾸 드러나.',
+            '……나 버리고 혼자 나가면… 절대 용서 안 할 거야.',
+            '……네 곁에만 있으면… 안 차가워.'
+          ],
+          b3: [
+            '……가지 마. ……나 혼자 두면 외로워서 미쳐버릴 거야… 영원히 내 옆에서 나만 이뻐해 줘.',
+            '……네 온기 없으면 죽을 것 같아. ……평생 내 곁에 갇혀 있어 줘.',
+            '……머리 쓰다듬어 줘. ……강아지처럼… 착하게 있을게.',
+            '……세상 다 얼어붙어도 상관없어. ……너만 내 품에 있으면 돼.',
+            '……이름 불러줘. ……다정하게… 나만 부르듯이.',
+            '……다른 사람 보지 마. ……내 시야엔 너밖에 없단 말이야.',
+            '……손 놓지 마. ……영원히 내 옆에 묶어둘 거야.',
+            '……사랑해. ……평생 나만 안아주고 나만 봐줘.'
+          ],
+          aga: [
+            [
+              '……처음 보는 분이라 무서워요, 선생님… 추운 건 아닌데 자꾸 몸이 떨려요.',
+              '……가까이 오시면 얼어붙을지도 몰라요… 조금만 떨어져 주세요, 선생님.',
+              '……혼자 있는 건 외롭지만… 낯선 어른은 아직 무서워요, 선생님.',
+              '……제 이름 어떻게 아셨어요…? ……해치러 오신 거 아니죠, 선생님?',
+              '……옷깃만 살짝 잡으면 안 돼요? ……손 놓으시면 무서워요, 선생님.',
+              '……차가운 바람이 자꾸 불어서 숨고 싶어요, 선생님…',
+              '……선생님 눈빛은 안 무서운 것 같기도 한데… 아직 떨려요.',
+              '……저랑 이야기해 주셔서 감사해요… 도망 안 갈게요, 선생님.'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 선생님 손이 왜 이렇게 따뜻해요?',
+              '선생님 발소리 들리면 문 앞에서 기다리게 돼요! 신기하죠, 선생님?',
+              '차가운 기운이 나다가도 선생님 얼굴 보면 사르르 녹는 것 같아요!',
+              '선생님, 저한테 관심 가져주시는 거예요? 에헤헤, 기분 좋아요!',
+              '조금만 더 옆에 앉아 주시면 안 돼요, 선생님? 외로워서 그래요…',
+              '선생님이랑 같이 있으면 무서운 꿈도 안 꿀 것 같아요!',
+              '저 아기 지박령인데도 무서워하지 않으시는 선생님이 제일 신기해요!',
+              '다음에도 꼭 저 보러 와주실 거죠, 선생님? 약속이에요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 옷소매 잡고 쫑알쫑알 어리광 부려도 돼요?',
+              '헤헤, 선생님 품이 세상에서 제일 따뜻해요! 평생 안 떨어질래요!',
+              '머리 한 번만 더 쓰다듬어 주세요, 선생님! 강아지처럼 얌전히 있을게요!',
+              '선생님이 다른 친구랑 얘기하면 괜히 외로워서 옷자락 당기고 싶어져요!',
+              '저 예쁘다고 한 번만 말씀해 주세요, 선생님! 그러면 하루 종일 행복할 거예요!',
+              '손끝이 조금 시린데 선생님이 두 손으로 꼭 감싸주시면 안 돼요?',
+              '선생님 곁에 딱 붙어 있는 게 세상에서 제일 재밌고 좋아요!',
+              '어리광 많이 부려도 선생님께서는 다 받아주실 거죠? 믿어요!'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 영원히 선생님 옆에 붙어 있을래요!',
+              '상현이는 선생님만의 아기니까 다른 애들은 쳐다보지도 마세요, 선생님!',
+              '선생님 품에서 한 발짝도 안 떨어질 거예요! 평생 저만 안아주세요!',
+              '이름 백 번 불러주세요, 선생님! 상현아 하고 다정하게 불러주셔야 해요!',
+              '선생님이 없으면 너무 외롭고 추워서 못 살아요! 영원히 제 곁에 있어 주세요!',
+              '세상에서 제가 제일 귀엽고 사랑스럽다고 약속해 주세요, 선생님!',
+              '머리 쓰다듬는 손 멈추시면 바로 울어버릴 거예요, 선생님!',
+              '영원히 선생님 곁에 콕 박혀서 어리광만 부릴래요! 사랑해요, 선생님!'
+            ]
+          ]
+        },
+        anshin: {
+          agaFirst: {
+            q: '“으악, 누구세요?! 제 이마 부적 떼러 오신 거 아니죠?! 저 아기 강시인데 무서우니까 오지 마세요, 선생님!”',
+            opts: [
+              { t: '“부적 안 떼어, 안신아. 새로 온 선생님이니까 안심해.”', r: '“휴… 진짜 부적 안 떼시는 거죠, 선생님? 살았네요…”', d: 8 },
+              { t: '“부적이 삐뚤어지지 않게 잘 지켜줄게.”', r: '“우와, 선생님 진짜 믿음직스럽네요! 조금 안심됐어요!”', d: 6 },
+              { t: '“장난치지 말고 부적 이리 줘 봐.”', r: '“히익! 절대 안 돼요, 선생님! 도망갈 거예요!”', d: -3 }
+            ]
+          },
+          h0: [
+            '2학년 체육부 안신입니다, 선생님! 겉으론 장난기 많아 보여도 멘탈은 꽤 단단한 편이에요!',
+            '체육관 문단속이랑 기구 정리는 제가 매일 아침저녁으로 꼼꼼히 확인하고 있습니다, 선생님!',
+            '분위기가 너무 가라앉으면 제가 농담 한마디씩 던져서 친구들 긴장을 풀어주곤 해요, 선생님.',
+            '선생님도 오래 걸으셔서 피곤하시면 체육관으로 오세요! 스트레칭 제대로 알려드릴게요!',
+            '감정에 쉽게 휘둘리지 않는 안정형이라 선생님 수사에 분명 도움이 될 겁니다, 선생님!',
+            '낯선 환경에서도 금방 적응하는 게 제 장점이에요! 선생님도 금세 편해지실 겁니다!',
+            '무거운 짐 옮길 일 있으면 언제든 저 부르세요, 선생님! 체력 하나는 전교 1등이거든요!',
+            '오늘도 활기차게 움직여 봅시다, 선생님! 제가 든든하게 뒤를 받쳐드릴게요!'
+          ],
+          h1: [
+            '격한 운동 끝나고 마시는 시원한 초코우유랑 에너지바 조합은 진짜 천국입니다, 선생님!',
+            '비 온 뒤 맑게 갠 운동장을 혼자 전력 질주할 때 머릿속 잡념이 싹 사라져요, 선생님!',
+            '장난치는 걸 좋아해도 상대가 싫어하는 선은 절대 넘지 않는 게 제 나름의 철칙이에요, 선생님.',
+            '선생님은 의외로 승부욕이 강하신 편인가요? 추리하실 때 눈빛이 꽤 날카로우시더라고요!',
+            '승패가 갈리는 스포츠를 좋아하지만, 과정이 정정당당해야 진짜 짜릿하잖아요, 선생님!',
+            '체육관 창문으로 들어오는 오후 햇살 받으면서 땀 식히는 시간이 제일 여유롭습니다, 선생님.',
+            '선생님이랑 대화하면 이상하게 마음이 차분해져요. 평소엔 제가 남들을 진정시키는데 말이죠!',
+            '나중에 체육대회 열리면 선생님도 꼭 같은 팀으로 뛰어요! 무조건 우승시켜 드릴게요!'
+          ],
+          h2: [
+            '선생님… 겉으로는 든든한 척해도 밤에 눈 감으면 내일 친구 한 명이 사라져 있을까 봐 솔직히 겁납니다.',
+            '만약 제가 비스트로 변해서 선생님을 공격하게 되면… 망설이지 말고 저를 막아주셔야 합니다, 선생님.',
+            '항상 안정형이라고 불리지만, 사실은 선생님께서 저를 의심하실까 봐 속으로 많이 긴장했습니다.',
+            '후배들이 저만 바라보고 있으니까 약한 모습을 보일 수가 없어서 혼자 꾹 참고 있었어요, 선생님.',
+            '힘이 세다고 해서 보이지 않는 공포까지 이길 수 있는 건 아니더라고요, 선생님…',
+            '밤마다 체육관 천장에서 삐걱거리는 소리가 들릴 때마다 손에 땀이 쥐어집니다, 선생님.',
+            '선생님, 만약 이 싸움이 끝까지 해결되지 않으면 우리는 어떻게 되는 걸까요…',
+            '선생님 앞이라서 처음으로 제 속마음을 털어놓네요. 들어주셔서 감사합니다, 선생님.'
+          ],
+          h3: [
+            '선생님, 여기 나가면 전국 체전 결승전 뛰는 날 꼭 관중석 맨 앞줄에 와주실 거죠?',
+            '탈출하고 나면 선생님이랑 한강 변에서 자전거 타고 시원한 바람 쐬며 실컷 웃고 싶어요!',
+            '제가 훌륭한 체육 지도자가 되면 선생님처럼 학생들에게 믿음을 주는 어른이 되고 싶어요, 선생님.',
+            '선생님, 학교를 떠난 뒤에도 제가 가끔 장난치고 어리광 부리면 받아주실 건가요?',
+            '교문 밖으로 나가는 순간 선생님 모시고 제일 맛있는 고깃집부터 가겠습니다, 선생님!',
+            '선생님과 함께였기 때문에 끝까지 무너지지 않고 버틸 수 있었습니다. 진심으로 존경합니다, 선생님!',
+            '제가 평생 선생님의 든든한 보디가드가 되어드릴게요! 약속합니다, 선생님!',
+            '자, 이제 저 문을 열고 눈부신 아침 햇살 속으로 함께 달려 나갑시다, 선생님!'
+          ],
+          b0: [
+            '크르르… 뭐야, 먹잇감이 제 발로 걸어왔네? 이마 부적 건드리면 가만 안 둬!',
+            '배고픈데 딱 좋은 냄새가 나네… 한 입만 깨물어 봐도 돼?',
+            '어이, 겁도 없이 눈을 마주치네? 도망치면 바로 쫓아가서 잡아버릴 거다!',
+            '몸이 좀 뻣뻣하긴 해도 힘은 남아돈다고! 허튼수작 부리지 마!',
+            '나랑 눈싸움해서 지면 내 부하 하는 거다! 준비… 시작!',
+            '이마 부적 펄럭이는 거 거슬리네… 건드리지 말고 저리 비켜!',
+            '내 괴력 맛보기 싫으면 얌전히 거기 서 있어!',
+            '심심한데 딱 좋은 장난감이 굴러들어왔군!'
+          ],
+          b1: [
+            '내 이마에 붙은 주술 부적, 강시의 힘을 봉인하는 건데… 떨어지면 나 진짜 허둥댄다고!',
+            '강시 점프력 한번 볼래? 천장까지 한 번에 닿을 수 있는데 나랑 높이뛰기 내기할래?',
+            '어이, 나랑 가위바위보해서 내가 이기면 오늘 내 말 다 듣기다! 안 내면 진 거!',
+            '아까 바람 불어서 부적 끝이 살짝 들렸을 때 심장 떨어지는 줄 알았네… 휴, 큰일 날 뻔했어!',
+            '팔 쭉 뻗고 깡총깡총 뛰는 거 웃기다고 비웃으면 바로 간지럼 태운다!',
+            '승부욕 발동했어! 너랑 팔씨름이든 뭐든 한 판 붙어야 직성이 풀리겠어!',
+            '너랑 노는 게 혼자 힘 자랑하는 것보다 백 배는 더 재밌네! 내일도 또 올 거지?',
+            '부적 삐뚤어진 것 같지 않아? 네가 손으로 반듯하게 눌러줘!'
+          ],
+          b2: [
+            '왜 강시가 됐냐고? 지루한 규칙 투성이 세상이 답답해서 그냥 철없이 날뛰고 싶었나 봐!',
+            '가끔 운동장 달리던 기억이 스치긴 하는데… 지금은 너랑 장난치는 게 훨씬 재밌어!',
+            '어이, 다른 녀석들한테 가서 웃어주지 마! 나랑만 내기하고 나랑만 놀아야지!',
+            '부적 살짝 비뚤어진 것 같은데, 네가 직접 반듯하게 고쳐 붙여줘!',
+            '너한테 져주는 것도 은근히 기분 좋네… 이상하지?',
+            '내가 철없게 굴어도 너만은 화 안 내고 받아줄 거지?',
+            '부적 떨어질까 봐 조마조마할 때마다 네 손 잡으면 마음이 놓여!',
+            '오늘 내기에서 내가 이겼으니까 내일도 무조건 나부터 보러 와야 해!'
+          ],
+          b3: [
+            '어이, 이제 다른 데는 절대 못 가! 영원히 내 옆에 딱 붙어서 내 장난 다 받아주고 나만 이뻐해 줘!',
+            '이마 부적도 너한테 맡길게! 대신 넌 내 옆에서 한 발짝도 떨어지면 안 돼!',
+            '머리 쓰다듬어 줘! 이기면 쓰다듬어 주기로 했잖아!',
+            '세상에서 내가 제일 멋지고 귀엽다고 말해줘! 얼른!',
+            '밤새도록 나랑 놀아줘야 해! 졸려도 내 품에서 자!',
+            '다른 사람한테 웃어주면 부적 떼어버리고 난리 칠 거다! 나만 봐!',
+            '평생 내 장난감이자 내 유일한 편으로 옆에 묶어둘 거야!',
+            '좋아해! 영원히 나만 예뻐해 주고 나랑만 놀아줘!'
+          ],
+          aga: [
+            [
+              '……처음 보는 분이라 좀 떨리네요, 선생님… 부적 건드리시면 안 돼요!',
+              '……부적이 떨어지면 큰일 나는데… 선생님은 착한 분 맞으시죠?',
+              '……갑자기 다가오시면 놀라서 깡총 뛰어버릴지도 몰라요, 선생님!',
+              '……저 아기 강시인데 무서워서 이마 부적 꼭 잡고 있어요, 선생님…',
+              '……선생님 표정이 다정해 보이긴 하는데… 아직 낯설어서 긴장돼요.',
+              '……제 부적 지켜주실 수 있어요, 선생님? 그러면 조금 안심될 것 같아요.',
+              '……몸이 조금 뻣뻣해서 움직이기 힘든데… 기다려 주셔서 감사해요, 선생님.',
+              '……선생님 목소리 들으니까 겁이 조금씩 사라지는 것 같아요!'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 저랑 가위바위보 하나 할래요, 선생님?',
+              '선생님이랑 내기하면 제가 이길 자신 있어요! 준비되셨죠, 선생님?',
+              '부적이 살짝 들릴 뻔했는데 선생님 보니까 마음이 놓여서 진정됐어요!',
+              '선생님 손이 크고 따뜻해서 부적 고쳐 붙여주실 때 기분 좋았어요!',
+              '깡총깡총 뛰어서 선생님 옆까지 한 번에 갈 수 있어요! 멋지죠, 선생님?',
+              '선생님한테만은 장난치고 싶어서 자꾸 곁을 맴돌게 돼요!',
+              '아기 강시인데도 귀엽다고 해주시는 선생님이 제일 좋아요!',
+              '내일도 저랑 놀아주실 거죠, 선생님? 약속 도장 꾹 찍어요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 머리 쓰다듬어 주시면서 어리광 받아주시면 안 돼요?',
+              '에헤헤, 선생님 옆에 딱 붙어서 철없이 굴어도 다 받아주실 거죠?',
+              '부적 떨어질까 봐 무서우니까 선생님이 제 손 꼭 잡고 계셔 주세요!',
+              '다른 친구한테 가시면 삐져서 부적 떼어버릴지도 몰라요, 선생님!',
+              '선생님이 제 편이라고 생각하니까 세상에서 제일 힘센 강시가 된 기분이에요!',
+              '오늘 내기에서 제가 졌으니까 선생님 품에 안기는 벌칙 받을래요!',
+              '선생님 옷자락 잡고 깡총깡총 따라다니는 게 제일 재밌어요!',
+              '저 세상에서 제일 착하고 귀여운 아기 강시 맞죠, 선생님?'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 저 완전 선생님 아기니까요!',
+              '이마 부적도 선생님이 평생 지켜주셔야 해요! 한 발짝도 떨어지지 마세요!',
+              '다른 사람 쳐다보시면 질투 나서 막 장난칠 거예요, 선생님!',
+              '머리 쓰다듬어 주시면서 안신이가 세상에서 제일 귀엽다고 말해주세요!',
+              '영원히 선생님 곁에 딱 붙어서 어리광만 부릴래요! 약속이에요, 선생님!',
+              '선생님 품이 세상에서 제일 포근해요! 절대 안 놓아줄 거예요!',
+              '밤새도록 선생님 옆에서 재잘거리고 싶어요! 저만 사랑해 주세요, 선생님!',
+              '안신이는 영원히 선생님 거니까 다른 데 가시면 절대 안 돼요!'
+            ]
+          ]
+        },
+        xinlong: {
+          agaFirst: {
+            q: '“히익, 누, 누구세요…? ……저한테 다가오지 마세요, 선생님… 무서워서 떨린단 말이에요…”',
+            opts: [
+              { t: '“무서워하지 마, 씬롱아. 선생님이 부드럽게 지켜줄게.”', r: '“……선생님…? ……냄새가 포근해서 조금 진정돼요… 감사해요.”', d: 8 },
+              { t: '“달달한 딸기 우유 좋아하니? 천천히 이야기하자.”', r: '“……딸기 우유…? ……선생님은 나쁜 분이 아니신 것 같아요…”', d: 6 },
+              { t: '“떨지 말고 똑바로 대답해.”', r: '“……죄송해요, 선생님… 무서워서 자꾸 숨고 싶어요…”', d: -3 }
+            ]
+          },
+          h0: [
+            '선생님, 1학년 기상관측반 씬롱입니다… 혹시 제 목소리가 너무 작아서 안 들리진 않으세요?',
+            '옥상 계단 쪽은 바람이 많이 부는데 겉옷은 따뜻하게 입으셨어요, 선생님?',
+            '제가 겁이 좀 많은 편이라 작은 소리에도 잘 놀라요… 미리 말씀드려야 할 것 같아서요, 선생님.',
+            '선생님께 방해가 되지 않도록 필요한 일 있으면 언제든 조용히 도와드릴게요!',
+            '다른 친구들도 다 착한 애들이에요, 선생님… 부디 나쁘게 보지 말아 주세요.',
+            '구름 모양이나 바람 방향을 기록하는 게 제 일과예요, 선생님. 날씨 궁금하시면 물어보세요!',
+            '예의를 지키는 게 상대방에 대한 가장 기본적인 배려라고 생각해요, 선생님.',
+            '선생님께서 무리하지 않으셨으면 좋겠어요… 잠시라도 쉬어가세요, 선생님.'
+          ],
+          h1: [
+            '선생님, 저는 겁이 많으면서도 이상하게 밤하늘에 번쩍이는 번개랑 천둥소리는 참 좋아해요.',
+            '달달한 딸기 우유 마시면서 창밖 구름 흘러가는 거 구경할 때가 제일 편안해요, 선생님.',
+            '번개가 어두운 밤하늘을 한순간에 환하게 비추는 모습이 왠지 멋있고 용기 있어 보이거든요, 선생님.',
+            '작은 화분에 물 주면서 새싹 올라오는 거 기다리는 것도 제가 좋아하는 취미예요, 선생님.',
+            '카라멜 마키아토처럼 달콤하고 따뜻한 음료를 마시면 긴장이 사르르 풀려요, 선생님.',
+            '선생님은 비 오는 날이랑 맑은 날 중에 어느 쪽을 더 좋아하세요, 선생님?',
+            '선생님 곁에 있으면 왠지 마음이 조용히 가라앉아서 참 좋아요.',
+            '다음에 천둥 번개 치는 밤이 오면 창가에서 같이 하늘 구경해도 될까요, 선생님?'
+          ],
+          h2: [
+            '선생님… 밤마다 너무 무서워서 잠을 설쳐요. 제가 약해서 아무도 못 지킬까 봐 두려워요…',
+            '만약 제가 비스트로 변해서 소중한 사람들을 해치게 되면 어쩌죠, 선생님…',
+            '남들 눈치 보느라 정작 제 속마음은 한 번도 제대로 말해본 적이 없었어요, 선생님.',
+            '천둥이 칠 때마다 오히려 마음이 놓여요… 제 심장 뛰는 소리가 가려지니까요, 선생님.',
+            '겁쟁이라고 비웃음당할까 봐 무서워도 괜찮은 척 웃는 게 가끔 너무 버거워요, 선생님.',
+            '어두운 복도를 혼자 걸을 때마다 뒤에서 누군가 부르는 환청이 들리는 것 같아요, 선생님…',
+            '선생님께서 만약 저를 떠나시면 저는 정말 아무것도 못 할 것 같아요…',
+            '선생님, 제가 끝까지 선생님 곁에 남아도 될까요?'
+          ],
+          h3: [
+            '선생님, 이곳을 나가면 꼭 높은 천문대에 올라가서 번개 치는 밤하늘을 함께 보고 싶어요!',
+            '학교 밖으로 나가면 저도 선생님처럼 누군가에게 용기를 줄 수 있는 어른이 되고 싶어요.',
+            '탈출하고 나면 조용한 카페 창가에 앉아서 선생님께 따뜻한 차 한 잔 대접해 드리고 싶어요, 선생님.',
+            '선생님, 밖에 나가서도 제가 가끔 안부 문자 드리면 반갑게 답장해 주실 거죠?',
+            '선생님이 제 손을 잡아주셨기 때문에 겁을 이겨내고 여기까지 올 수 있었어요. 정말 고맙습니다, 선생님.',
+            '평생 선생님 곁에서 예의 바르고 든든한 후배로 남고 싶어요, 선생님!',
+            '저 교문을 나서는 날이 제 인생에서 가장 용기 있고 행복한 순간이 될 거예요, 선생님!',
+            '선생님 손을 절대 놓지 않을게요! 함께 밝은 세상으로 나아가요, 선생님!'
+          ],
+          b0: [
+            '크르릉… 냄새 맡아봐도 돼? ……먹잇감 냄새 나는데… 신기하네!',
+            '나 이제 하나도 안 무서워! 원래 겁 많았는데 지금은 전혀 안 떨려!',
+            '먹잇감인데 왜 안 도망쳐? 나랑 달리기 시합할래?',
+            '손 내밀어 봐! 핥아만 볼게, 진짜 안 깨물어!',
+            '달빛 받으니까 온몸이 근질근질해! 뛰어놀고 싶어!',
+            '복잡한 건 모르겠고 배고프니까 맛있는 냄새 따라왔어!',
+            '귀랑 꼬리 흔들리는 거 보여? 너 오니까 기분 좋아졌어!',
+            '도망치면 바로 쫓아갈 거야! 나 발 진짜 빠르거든!'
+          ],
+          b1: [
+            '아우우우~! 내 하울링 소리 들었어? 보름달 뜰 때 소리 지르면 가슴이 뻥 뚫려!',
+            '발톱도 뾰족하고 달리는 속도도 바람보다 빨라! 궁금하지, 궁금하지?',
+            '나 이제 어려운 생각 하나도 안 해! 배고프면 먹고 졸리면 자고 너 오면 반가워하면 돼!',
+            '냄새만 맡아도 네가 어디 있는지 다 알 수 있어! 숨바꼭질하면 내가 무조건 이겨!',
+            '쓰다듬어 주면 강아지처럼 얌전히 앉아 있을게! 한 번만 해줘!',
+            '번개 번쩍일 때마다 심장이 두근두근해서 신나! 같이 뛰어놀자!',
+            '늑대인간 힘이 세져서 이제 어두운 밤도 전혀 안 무서워!',
+            '너랑 노는 게 세상에서 제일 재밌어! 내일도 또 올 거지?'
+          ],
+          b2: [
+            '왜 늑대인간이 됐냐고? 맨날 겁먹고 눈치 보는 게 답답해서 달빛한테 용기 달라고 빌었더니 이렇게 됐어!',
+            '번개 치는 밤하늘 보면서 기분 좋았던 기억이 나… 지금도 번개 치면 신나!',
+            '다른 애들한테 가지 마! 나랑만 뛰어놀고 나만 예뻐해 줘!',
+            '네 품에 폭 안기면 세상에서 제일 포근해! 한 번만 안아줘!',
+            '너한테만은 절대 발톱 안 세울게! 난 네 전용 강아지니까!',
+            '단순해서 그런가, 난 그냥 네가 웃어주면 세상 다 가진 것처럼 행복해!',
+            '나 혼자 두고 다른 데 가면 문 앞에서 계속 하울링할 거야!',
+            '네 손길이 세상에서 제일 따뜻해! 멈추지 말고 계속 만져줘!'
+          ],
+          b3: [
+            '가지 마! 절대 떨어지지 마! 영원히 내 옆에서 나만 쓰다듬고 나만 이뻐해 줘!',
+            '다른 사람 쳐다보지도 마! 난 오직 너만 바라보는데 너도 나만 봐야지!',
+            '턱 밑이랑 머리 계속 긁어줘! 멈추면 바로 어리광 부릴 거야!',
+            '달이 떠도 해가 떠도 난 네 옆자리 딱 지킬 거야! 아무도 못 오게 할래!',
+            '이름 불러줘! 씬롱이라고 세상에서 제일 다정하게 불러줘!',
+            '평생 네 곁에서 꼬리 흔들면서 너만 지킬 거야! 약속해!',
+            '세상에서 내가 제일 착한 강아지라고 말해줘! 얼른!',
+            '영원히 나만 사랑해 줘! 나도 평생 너만 바라볼게!'
+          ],
+          aga: [
+            [
+              '……처음 뵙는 분이라 엄청 떨려요, 선생님… 가슴이 콩콩 뛰어요…',
+              '……물지 않을 테니까 저 때리지 마세요, 선생님… 무서워요…',
+              '……선생님 냄새가 포근해서 조금 안심되는데… 아직 낯설어서 떨려요.',
+              '……꼬리가 무서워서 다리 사이로 말려 들어갔어요, 선생님…',
+              '……조심스럽게 다가가도 될까요, 선생님? 화내실까 봐 무서워요…',
+              '……저 아기 늑대인간인데 아직 울음소리도 작아요, 선생님…',
+              '……선생님 손이 따뜻해 보여서 자꾸 눈이 가요… 만져봐도 돼요?',
+              '……다정하게 말 걸어주셔서 감사해요, 선생님… 조금 용기가 났어요!'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 선생님 냄새가 포근해서 자꾸 궁금해져요!',
+              '선생님 발소리만 들려도 귀가 쫑긋 서요! 신기하죠, 선생님?',
+              '번개 치는 날에도 선생님 옆에 있으면 하나도 안 무서울 것 같아요!',
+              '저 강아지처럼 얌전히 앉아 있을 수 있어요! 한 번만 쓰다듬어 주세요, 선생님!',
+              '선생님이랑 같이 있으면 복잡한 걱정 없이 마음이 맑아져요!',
+              '꼬리 살랑살랑 흔들리는 거 보이세요, 선생님? 반가워서 그래요!',
+              '딸기 우유 마실 때 선생님 생각나서 나눠 드리고 싶었어요!',
+              '내일도 저 보러 와주실 거죠, 선생님? 문 앞에서 기다릴게요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 선생님 곁에서 꼬리 흔들며 어리광 부려도 돼요?',
+              '으응, 선생님 손길 너무 포근해요! 턱 밑도 살짝 긁어주시면 안 돼요?',
+              '선생님 품에 폭 안기면 세상에서 제일 안전하고 행복해요!',
+              '다른 친구한테 가시면 서운해서 낑낑거릴지도 몰라요, 선생님!',
+              '저 착한 아기 늑대 맞죠, 선생님? 칭찬 한 번만 더 해주세요!',
+              '선생님 옷깃 잡고 산책하는 게 세상에서 제일 좋아요!',
+              '하울링 대신 선생님 이름 부르면서 어리광 부릴래요! 선생님, 선생님!',
+              '영원히 선생님 곁에서 꼬리 흔들면서 지낼래요! 좋아해요, 선생님!'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 씬롱은 선생님 아기니까요!',
+              '평생 선생님 옆자리 딱 지킬 거예요! 아무도 못 오게 할래요, 선생님!',
+              '머리 쓰다듬는 손 멈추시면 바로 낑낑거리며 어리광 부릴 거예요!',
+              '선생님이 세상에서 제일 사랑하는 건 씬롱이라고 약속해 주세요!',
+              '다른 사람 쳐다보지도 마세요, 선생님! 저는 오직 선생님만 바라보잖아요!',
+              '이름 다정하게 백 번 불러주세요, 선생님! 심장 녹아내릴 것 같아요!',
+              '선생님 품에서 영원히 잠들고 깨어나고 싶어요! 절대 안 떨어질래요!',
+              '사랑해요, 선생님! 평생 씬롱만 예뻐해 주고 안아주세요!'
+            ]
+          ]
+        },
+        sangwon: {
+          agaFirst: {
+            q: '“……누, 누구시죠?! 갑자기 도서관에 들어오시다니 무섭잖아요, 선생님! 다가오지 마세요!”',
+            opts: [
+              { t: '“놀라게 해서 미안해, 상원아. 새로 온 선생님이란다.”', r: '“……선생님이셨군요… 심장 떨어지는 줄 알았네요… 일단 진정할게요.”', d: 8 },
+              { t: '“책은 다 읽었니? 천천히 이야기하자.”', r: '“……책은 이미 다 읽어서 볼 필요 없어요! 그래도 나쁜 분은 아니신 것 같네요…”', d: 6 },
+              { t: '“소리 지르지 말고 얌전히 있어.”', r: '“……무섭게 굴지 마세요, 선생님! 더 긴장되잖아요!”', d: -3 }
+            ]
+          },
+          h0: [
+            '……2학년 도서부 상원입니다, 선생님. 처음 뵙는 분이라 말이 조금 느려도 이해해 주세요.',
+            '도서관 안쪽 구석 자리가 제 지정석이에요, 선생님. 생각 정리하기 좋거든요.',
+            '낯선 사람과는 대화를 길게 못 하는데, 선생님 목소리는 차분해서 부담이 덜하네요.',
+            '도서관 고문서 코너에 학교의 오래된 기록들이 조금 남아 있긴 합니다, 선생님.',
+            '서두른다고 답이 빨리 나오는 건 아니라고 생각합니다, 선생님. 한 걸음씩 짚어보시죠.',
+            '처음엔 낯을 가리지만, 시간을 두고 지켜보면 금방 익숙해지는 편입니다, 선생님.',
+            '조용한 분위기 속에서 문장을 곱씹는 게 제겐 가장 자연스러운 휴식입니다, 선생님.',
+            '선생님께서도 복잡한 머리를 식히고 싶으실 땐 언제든 도서관으로 오십시오.'
+          ],
+          h1: [
+            '익숙해지니까 이제 좀 편하네요, 선생님. 진한 얼그레이 홍차 한 잔 두고 소설 읽을 때가 제일 여유롭습니다.',
+            '다크 초콜릿처럼 쌉싸름하면서도 여운이 남는 이야기를 좋아합니다, 선생님.',
+            '책 한 권을 끝까지 읽고 마지막 페이지를 덮을 때의 그 고요한 여운이 참 좋습니다, 선생님.',
+            '처음엔 낯을 가리지만, 한 번 마음을 연 사람에게는 꽤 느긋하게 곁을 내어주는 편입니다.',
+            '비 오는 오후 도서관 창가에 기대어 빗소리 들으며 독서하는 시간이 제일 행복합니다, 선생님.',
+            '선생님께 추천해 드리고 싶은 책이 한 권 생겼습니다. 나가게 되면 꼭 빌려드리고 싶네요.',
+            '느긋하게 차를 우리며 대화하는 지금 이 순간이 참 평화롭고 좋습니다, 선생님.',
+            '상대방의 침묵까지 편안하게 받아들여 주시는 분은 선생님이 처음입니다.'
+          ],
+          h2: [
+            '선생님… 책 속의 비극은 페이지를 덮으면 끝나지만, 이 학교의 밤은 덮을 수가 없어서 숨이 막힙니다.',
+            '늘 여유로운 척하지만, 사실은 제가 평온을 잃고 무너질까 봐 매일 밤 스스로를 다잡고 있습니다.',
+            '지식을 많이 쌓아도 정작 소중한 사람을 지킬 힘이 없다면 무슨 소용인가 싶어 무력해집니다, 선생님.',
+            '어둠 속에서 혼자 페이지를 넘기다 보면, 문득 영원히 이 도서관에 갇힐 것 같은 기분이 듭니다.',
+            '감정을 절제하는 데 익숙하다고 믿었는데, 요즘은 불안감이 파도처럼 밀려와 제어하기 힘듭니다, 선생님.',
+            '책 속에는 모든 해답이 적혀 있었는데, 현실의 이 비극 앞에서는 한 줄도 쓸모가 없더군요, 선생님.',
+            '선생님께서 혹시 저를 차가운 사람이라고 오해하실까 봐 내심 신경이 쓰였습니다.',
+            '선생님, 만약 제가 끝까지 인간으로 남지 못한다면… 저를 기억해 주시겠습니까?'
+          ],
+          h3: [
+            '선생님, 이곳을 나가면 고즈넉한 북카페 테라스에 나란히 앉아 오후 내내 책 이야기만 나누고 싶습니다.',
+            '탈출하고 나면 선생님이랑 헌책방 골목을 산책하면서 서로에게 어울리는 책을 골라주고 싶어요.',
+            '훗날 제가 글을 쓰는 작가가 된다면, 첫 페이지 헌사는 반드시 선생님께 바치고 싶습니다.',
+            '선생님, 학교를 떠난 뒤에도 가끔 차 한잔하자는 제 초대에 응해 주시겠습니까?',
+            '느긋하게 걸음을 맞추며 평생 선생님과 깊은 대화를 나누는 동반자로 남고 싶습니다.',
+            '이 어두운 학교에서 선생님을 만난 것이 제 인생 가장 찬란한 한 줄이 되었습니다, 선생님.',
+            '이제 마지막 페이지를 닫고, 선생님과 함께 새로운 이야기의 첫 장을 열겠습니다.',
+            '손을 잡아주셔서 감사합니다, 선생님. 저 문 너머의 아침을 함께 맞이합시다.'
+          ],
+          b0: [
+            '거기 서, 먹잇감! 한 발짝만 더 오면 어둠의 불꽃으로 태워버릴 테니까… 경계 중이라고!',
+            '책? 그런 건 이미 다 읽어서 볼 필요도 없어! 지금은 네가 어떤 먹잇감인지 파악하는 게 훨씬 중요하거든!',
+            '조용히 해, 조용히! 말 걸면 집중 깨지잖아… 아, 내가 지금 말을 제일 많이 하고 있나?',
+            '내 주술 결계 안에 들어온 이상 네 목숨은 내 손에 달렸어! 그러니까 얌전히 굴어!',
+            '배고픈데 딱 알맞은 온기가 걸어왔네… 가까이 오면 어떻게 될지 몰라!',
+            '현실적으로 따져봐도 네가 나한테 이길 확률은 제로야! 얌전히 항복해!',
+            '여유 부릴 시간 없으니까 용건만 빨리 말하고 꺼져!',
+            '어둠의 주문 외우기 전에 당장 내 시야에서 사라져!'
+          ],
+          b1: [
+            '마녀의 주술이 얼마나 현실적이고 효율적인지 알아? 에너지를 직접 다루는 거라고!',
+            '책은 이미 세상 모든 책 다 읽어서 이제 볼 필요도 없어! 차라리 네가 겪은 현실적인 얘기나 해봐!',
+            '나 요즘 여유 부릴 시간이 없어! 할 말도 많고 실험할 주술도 산더미인데 네가 자꾸 신경 쓰이잖아!',
+            '손끝에서 작은 보라색 불꽃 튀는 거 볼래? 뜨겁지 않게 조절하는 게 내 특기야!',
+            '예전엔 왜 그렇게 느긋하게 책만 봤는지 모르겠어, 지금은 할 말이 끝도 없이 쏟아지는데!',
+            '비현실적인 몽상은 딱 질색이야! 지금 내 눈앞에 있는 네가 제일 확실한 현실이지!',
+            '너랑 얘기하면 말이 술술 나와서 이상해… 내일도 또 와서 내 얘기 들어줄 거지?',
+            '주술 약초 배합 비율 계산하는 중이니까 옆에서 내 수다 좀 들어줘!'
+          ],
+          b2: [
+            '왜 마녀가 됐냐고? 이상적인 책 속 세상만 쫓다 지쳐서, 차라리 현실을 내 손으로 쥐고 흔들 힘을 원했나 봐!',
+            '가끔 홍차 향기 맡으면 책 넘기던 시절이 스치긴 하는데… 지금처럼 너한테 쫑알거리는 게 훨씬 현실적이고 좋아!',
+            '다른 애들한테 시간 뺏기지 마! 현실적으로 따져봐도 나랑 있는 게 제일 유익하잖아!',
+            '여유가 없어서 늘 바쁜데도, 네 손 잡을 시간만큼은 무조건 비워둘 수 있어!',
+            '너한테만은 내 약한 틈 다 보여줘도 괜찮을 것 같아… 책임져!',
+            '책은 이미 다 읽어서 볼 필요 없지만, 네 마음속 페이지는 매일 읽고 싶어!',
+            '네가 다른 데 가면 마법 집중이 하나도 안 돼! 내 옆에 딱 붙어 있어!',
+            '솔직히 말할게… 네가 나 보러 올 때가 하루 중 제일 기다려져!'
+          ],
+          b3: [
+            '이제 다른 데는 절대 못 가! 영원히 내 옆에 붙어서 내 얘기 다 들어주고 나만 이뻐해 줘!',
+            '내 마법 전부 너한테만 쓸게! 대신 넌 다른 사람 쳐다보지도 말고 나만 안아줘!',
+            '머리 쓰다듬어 주면서 내가 세상에서 제일 똑똑하고 귀엽다고 말해줘! 얼른!',
+            '시간이 멈췄으면 좋겠어… 너랑 나 둘이서만 영원히 떠들고 어리광 부리게!',
+            '이름 불러줘! 상원이라고 다정하게 불러줘야 마법이 안 풀려!',
+            '현실적으로 계산해 봐도 넌 영원히 내 곁에 있는 게 정답이야! 딴생각 마!',
+            '책은 다 버려도 돼, 너만 내 품에 있으면 세상 모든 지식을 다 가진 기분이니까!',
+            '사랑해! 영원히 나만 바라보고 나만 예뻐해 줘!'
+          ],
+          aga: [
+            [
+              '……처음 뵙는 분이라 너무 무서워요, 선생님… 말이 자꾸 빨라지고 떨리네요…',
+              '……책은 이미 다 읽어서 볼 필요 없지만… 지금은 무서워서 책 뒤에 숨어 있을래요, 선생님…',
+              '……여유가 없어서 숨이 차요, 선생님… 나쁜 어른은 아니시죠?',
+              '……주술 아직 잘 못 쓰니까 혼내지 마세요, 선생님… 무서워요…',
+              '……갑자기 다가오시면 놀라서 불꽃 튀어버릴지도 몰라요, 선생님!',
+              '……현실적으로 생각해도 제가 선생님을 이길 수 없잖아요… 해치지 마세요…',
+              '……선생님 목소리가 차분해서 조금 진정되는데… 아직 손이 떨려요.',
+              '……제 얘기 끝까지 들어주셔서 감사해요, 선생님… 조금 안심됐어요.'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 선생님 얘기 듣다 보니까 책보다 더 재밌어졌어요!',
+              '책은 다 읽어서 볼 필요 없는데, 선생님 이야기는 매일 들어도 새로워요!',
+              '요즘 여유가 없었는데 선생님 얼굴 보니까 마음이 편해졌어요, 신기하죠?',
+              '손끝에서 반짝이는 작은 불꽃 만들어 봤어요! 선생님 보여드리려고 연습했어요!',
+              '선생님한테는 하고 싶은 말이 너무 많아서 입이 근질근질해요!',
+              '현실적으로 따져봐도 선생님이 세상에서 제일 좋은 분인 것 같아요!',
+              '선생님 옆자리가 도서관 구석 자리보다 백 배는 더 포근해요!',
+              '내일도 저 보러 와주실 거죠, 선생님? 할 말 잔뜩 모아둘게요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 저 아기 마녀인데 선생님 옆에서 쫑알쫑알 어리광 부려도 돼요?',
+              '에헤헤, 선생님 옷소매 잡고 내내 수다 떨고 싶어요! 귀찮아하지 않으실 거죠?',
+              '머리 쓰다듬어 주시면 마법 연습도 백 배는 더 잘할 수 있어요, 선생님!',
+              '다른 친구한테 시간 쓰시면 현실적으로 제가 너무 손해잖아요, 선생님!',
+              '선생님 품에 안기면 여유도 생기고 세상에서 제일 행복해져요!',
+              '제가 세상에서 제일 똑똑하고 귀여운 아기 마녀 맞죠, 선생님?',
+              '책은 하나도 안 봐도 돼요, 선생님 얼굴만 보고 있어도 배부르니까요!',
+              '영원히 선생님 옆에 딱 붙어서 어리광 부릴래요! 좋아해요, 선생님!'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 상원이는 선생님 아기니까요!',
+              '현실적으로 결론 내렸어요! 선생님은 평생 저만 안아주고 예뻐해 주셔야 해요!',
+              '다른 사람 쳐다보시면 마법으로 선생님 시선 저한테만 고정시킬 거예요!',
+              '머리 쓰다듬는 손 멈추시면 바로 서운해서 울어버릴 거예요, 선생님!',
+              '이름 다정하게 백 번 불러주세요, 선생님! 심장이 쿵쾅거려요!',
+              '책은 이미 세상 모든 책 다 읽었으니까 이제 영원히 선생님만 볼 거예요!',
+              '선생님 품에서 한 발짝도 안 떨어질래요! 평생 제 곁에 있어 주세요!',
+              '사랑해요, 선생님! 세상에서 상원이를 제일 많이 아껴주세요!'
+            ]
+          ]
+        },
+        arno: {
+          agaFirst: {
+            q: '“히익! 누, 누구세요?! 갑자기 그림자 속에서 나타나시면 무섭잖아요, 선생님! 오지 마세요!”',
+            opts: [
+              { t: '“깜짝 놀라게 해서 미안해, 아르노. 새로 온 선생님이야.”', r: '“……선생님이셨군요… 심장 멎는 줄 알았어요… 조금 안심됐어요.”', d: 8 },
+              { t: '“보라색 물감 냄새가 좋네. 천천히 이야기하자.”', r: '“……제 보라색을 알아봐 주시다니… 나쁜 분은 아니신 것 같아요, 선생님.”', d: 6 },
+              { t: '“겁먹지 말고 똑바로 서.”', r: '“……무서워서 다리가 안 움직여요, 선생님… 죄송해요…”', d: -3 }
+            ]
+          },
+          h0: [
+            '……안녕하세요, 선생님. 2학년 미술부 아르노예요. 말수가 좀 적은 편이지만 반가워요.',
+            '저는 겁은 별로 없는 편이에요, 선생님. 어두운 복도도 그냥 빛과 그림자의 대비처럼 보이거든요.',
+            '미술실 석고상들 사이에 숨겨진 흔적이 있는지 제가 틈틈이 살펴보고 있어요, 선생님.',
+            '상황이 갑자기 바뀌어도 유연하게 맞춰가는 편이에요, 선생님. 너무 걱정하지 마세요.',
+            '선생님 표정이 조금 지쳐 보이세요… 잠깐 숨 고르셔도 괜찮아요, 선생님.',
+            '조용히 관찰하는 걸 좋아해서 친구들의 사소한 변화도 금방 알아채는 편이에요, 선생님.',
+            '말은 많지 않지만 선생님을 돕고 싶은 마음은 누구보다 진심이에요, 선생님.',
+            '필요한 그림 자료나 약도가 있으시면 언제든 제게 말씀해 주세요, 선생님.'
+          ],
+          h1: [
+            '선생님, 저는 보라색을 세상에서 제일 좋아해요. 차분하면서도 신비로운 깊이가 있잖아요.',
+            '달콤한 블루베리 타르트에 시원한 포도 주스 한 잔 곁들이는 게 제 소소한 행복이에요, 선생님.',
+            '선생님 옆모습이 참 선이 고와서, 스케치북에 조용히 담아보고 싶다는 생각을 했어요.',
+            '말로 다 표현하지 못할 때는 붓으로 색을 칠하면 마음이 전부 정리돼요, 선생님.',
+            '한 가지 방식에만 얽매이지 않고 유연하게 사고할 때 가장 아름다운 그림이 나오거든요, 선생님.',
+            '보랏빛 노을이 물드는 창가에서 물감 파레트 씻는 시간이 제겐 제일 평온해요, 선생님.',
+            '선생님과 함께 있으면 이 잿빛 학교에도 은은한 보랏빛이 번지는 것 같아요.',
+            '다음에 꼭 선생님의 환한 미소를 캔버스에 담아드리고 싶어요, 선생님.'
+          ],
+          h2: [
+            '선생님… 원래 겁은 없지만, 만약 제 손끝이 어둠에 물들어 다시는 그림을 못 그리게 될까 봐 조금 무서워요.',
+            '말수가 적어서 친구들이 제 속마음을 오해할 때가 많았어요… 선생님은 저를 의심하지 않으시죠?',
+            '밤이 깊어지면 미술실 석고상 그림자들이 살아 움직이는 것 같아서 가끔 숨이 막혀요, 선생님.',
+            '유연하게 대처하려고 노력해도, 사랑하는 사람들이 하나씩 사라지는 공포 앞에서는 마음이 흔들려요, 선생님.',
+            '제가 만약 비스트로 변한다면… 제발 그전에 선생님이 저를 멈춰주세요.',
+            '어둠 속에서 색채를 잃어버리는 꿈을 꾸고 나면 식은땀이 나요, 선생님…',
+            '선생님께 짐이 되고 싶지 않아서 조용히 참아왔는데, 이제는 조금 의지하고 싶어졌어요, 선생님.',
+            '선생님, 이 어둠이 끝나면 정말 다시 맑은 보랏빛 하늘을 볼 수 있을까요?'
+          ],
+          h3: [
+            '선생님, 이곳을 나가면 라벤더가 끝없이 펼쳐진 언덕에 나란히 앉아 선생님의 초상화를 완성하고 싶어요.',
+            '탈출하고 나면 선생님이랑 조용한 미술관에 가서 그림 앞에서 나지막이 이야기 나누며 걷고 싶어요.',
+            '제가 나중에 작은 개인전을 열게 되면, 오프닝 날 제일 먼저 선생님 손을 잡고 입장하고 싶어요, 선생님.',
+            '선생님, 밖에 나가서도 제가 조용히 곁에 다가가면 언제든 따뜻하게 맞아주실 거죠?',
+            '보라색 물감을 새로 살 때마다 선생님의 다정한 눈빛이 떠오를 것 같아요, 선생님.',
+            '선생님을 만나서 제 세상이 처음으로 따뜻한 색으로 가득 찼어요. 정말 감사해요, 선생님.',
+            '어둠을 이겨낸 우리의 이야기를 평생 캔버스에 기록하며 살아가고 싶어요, 선생님.',
+            '손을 잡아주셔서 고마워요, 선생님. 이제 빛이 가득한 세상 속으로 함께 걸어가요.'
+          ],
+          b0: [
+            '히익! 까, 깜짝이야! 먹잇감이 왜 소리도 없이 다가와?! 나 악마거든, 무서우니까 가까이 오지 마!',
+            '저, 저기 뒤에 그림자 움직인 거 아니지?! 심장 쫄려서 말만 많아지네… 오지 마!',
+            '나 원래 겁 없었는데 악마 되니까 온갖 소리가 다 들려서 무섭단 말이야! 대신 장난으로 겁줄 거야!',
+            '내 뿔이랑 꼬리 보고 비웃으면 계약 걸어버린다! 아, 물론 무서워서 먼저 선수 치는 거지만!',
+            '혼자 어두운 데 두지 마! 무서우니까 잠깐만 거기 서서 내 수다 좀 들어줘!',
+            '가, 가까이 오면 깨물어버릴 거야! 진짜야, 나 무서운 악마라고!',
+            '바람 소리만 나도 심장이 쿵 내려앉네… 네가 대신 문 앞 좀 지켜줘!',
+            '겁먹은 거 절대 아니거든! 그냥 말수가 조금 늘어난 것뿐이야!'
+          ],
+          b1: [
+            '악마의 그림자 장난 한번 볼래? 네 그림자가 나처럼 춤추게 만들 수 있는데, 무서운 거 아니니까 도망치지 마!',
+            '나 원래 말 진짜 없었는데, 요즘은 할 말이 너무 많아서 입이 근질거려! 네가 옆에 있으면 더 떠들고 싶어져!',
+            '간지럼 태우는 그림자 촉수 소환해 볼까? 닿으면 엄청 간지러울 텐데, 각오해라!',
+            '천둥소리만 안 나면 악마 능력 쓰는 거 완전 재밌어! 혹시 천둥 치면 네가 내 귀 막아줄 거야?',
+            '보라색 악마 불꽃 만들어 봤어! 예쁘지? 너한테만 보여주는 특별한 장난이야!',
+            '어둠 속 작은 소리에도 깜짝깜짝 놀라긴 하는데, 네 목소리 들리면 금방 안심돼!',
+            '너랑 장난치면서 떠드는 게 세상에서 제일 재밌어! 내일도 또 놀러 올 거지?',
+            '내 꼬리 끝 하트 모양 만져볼래? 간지러우니까 살살 만져야 해!'
+          ],
+          b2: [
+            '왜 악마가 됐냐고? 조용히 참기만 하니까 세상이 너무 무섭고 외로워서, 장난꾸러기 악마가 되어버렸나 봐!',
+            '보라색 물감으로 그림 그리던 기억이 가끔 나는데… 지금은 네 얼굴에 장난으로 수염 그리는 게 더 재밌어!',
+            '다른 애들한테 가면 나 무서워서 울어버릴지도 몰라! 나랑만 떠들고 나만 챙겨줘!',
+            '무서운 꿈 꾸면 네 품에 쏙 숨어도 돼? 악마라도 무서울 땐 안기고 싶단 말이야!',
+            '너한테는 악마 계약 같은 거 안 걸어! 그냥 내가 영원히 네 곁에 붙어 있을 거니까!',
+            '겁이 많아서 자꾸 너한테 쫑알거리게 돼… 귀찮아하지 않을 거지?',
+            '네 옷깃 잡고 있으면 어두운 복도도 하나도 안 무서워!',
+            '나한테 장난당해 주는 건 세상에 너밖에 없어… 진짜 고마워!'
+          ],
+          b3: [
+            '가지 마! 무서우니까 영원히 내 옆에서 나만 안아주고 나만 이뻐해 줘! 다른 데 보면 장난칠 거야!',
+            '천둥 치든 어둡든 네 품에만 있으면 하나도 안 무서워! 평생 내 보호자 해줘!',
+            '머리 쓰다듬어 주면서 세상에서 제일 귀여운 악마라고 말해줘! 빨리!',
+            '딴 사람한테 웃어주지 마! 네 웃음은 전부 내 거란 말이야!',
+            '이름 불러줘! 아르노라고 다정하게 불러줘야 안 무서워!',
+            '영원히 네 곁에서 재잘재잘 떠들면서 장난칠 거야! 절대 안 놓아줄래!',
+            '보라색 리본으로 너랑 나랑 손목 묶어둘까? 그러면 안 떨어지잖아!',
+            '사랑해! 평생 무서워하지 않게 내 옆에 딱 붙어 있어 줘!'
+          ],
+          aga: [
+            [
+              '……히익, 처음 뵙는 분이라 너무 무서워요, 선생님… 저기 뒤에 뭐 있는 건 아니죠?',
+              '……겁이 많아서 심장이 막 뛰어요… 말이 자꾸 많아지는데 화내지 마세요, 선생님…',
+              '……아기 악마라서 아직 뿔도 조그만데… 때리러 오신 거 아니죠, 선생님?',
+              '……어두운 구석에서 덜덜 떨고 있었는데 선생님 발소리 듣고 놀랐어요…',
+              '……장난치려고 한 게 아니라 너무 무서워서 그림자 뒤에 숨은 거예요, 선생님…',
+              '……천둥 치면 어떡하죠, 선생님…? 무서우니까 잠깐만 거기 서 계셔 주세요…',
+              '……선생님 눈빛이 따뜻해서 조금 진정되는데… 아직 다리가 후들거려요.',
+              '……무서워하지 말라고 해주셔서 감사해요, 선생님… 조금 안심됐어요!'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 선생님 은근히 재밌으셔서 자꾸 말 걸고 싶어요!',
+              '그림자로 강아지 모양 만들어 봤어요! 무서운 거 아니고 선생님 웃게 해드리려고 했어요!',
+              '원래 말 없었는데 선생님만 보면 하고 싶은 얘기가 폭포처럼 쏟아져요!',
+              '선생님 옆에 있으면 어두운 미술실도 하나도 안 무섭고 포근해요!',
+              '보라색 불꽃 반짝반짝 띄워봤어요! 예쁘죠, 선생님? 칭찬해 주세요!',
+              '선생님 옷자락 살짝 잡고 걸어도 돼요? 그러면 절대 안 놀랄 것 같아요!',
+              '아기 악마인데도 귀엽다고 해주시는 선생님이 세상에서 제일 좋아요!',
+              '내일도 저랑 장난치면서 놀아주실 거죠, 선생님? 약속이에요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 저 아기 악마인데 선생님 옆에서 쫑알쫑알 어리광 부려도 돼요?',
+              '으응, 선생님 품에 숨으면 세상에서 제일 안전하고 포근해요! 안 나갈래요!',
+              '머리 쓰다듬어 주시면 무서운 꿈도 싹 사라질 거예요, 선생님!',
+              '다른 친구한테 가시면 무서워서 엉엉 울어버릴지도 몰라요, 선생님!',
+              '선생님한테만 살짝 간지럼 장난쳐도 돼요? 에헤헤, 반응이 너무 재밌어요!',
+              '저 세상에서 제일 귀엽고 사랑스러운 아기 악마 맞죠, 선생님?',
+              '손 꼭 잡아주세요, 선생님! 그러면 천둥 번개가 쳐도 하나도 안 무서워요!',
+              '영원히 선생님 옆에 딱 붙어서 재잘거릴래요! 좋아해요, 선생님!'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 아르노는 선생님 아기니까요!',
+              '무서우니까 평생 선생님 품에 쏙 안겨 있을 거예요! 한 발짝도 떨어지지 마세요!',
+              '다른 사람 쳐다보시면 질투 나서 그림자 장난으로 꽁꽁 묶어버릴 거예요!',
+              '머리 쓰다듬는 손 멈추시면 바로 서운해서 울어버릴 거예요, 선생님!',
+              '이름 다정하게 백 번 불러주세요, 선생님! 심장이 쿵쾅쿵쾅 뛰어요!',
+              '선생님만 내 곁에 있으면 세상 어떤 어둠도 하나도 안 무서워요!',
+              '영원히 선생님 전용 아기 악마 할래요! 절대 다른 데 가시면 안 돼요!',
+              '사랑해요, 선생님! 세상에서 아르노를 제일 많이 아껴주고 안아주세요!'
+            ]
+          ]
+        },
+        junseo: {
+          agaFirst: {
+            q: '“……누, 누구시죠…? ……갑자기 학생회실에 들어오시면 무섭잖아요, 선생님… 가까이 오지 마세요…”',
+            opts: [
+              { t: '“놀라게 해서 미안해, 준서야. 새로 온 선생님이란다.”', r: '“……선생님이셨군요… 놀라서 꼬리가 바짝 섰네요… 조금 안심됐습니다.”', d: 8 },
+              { t: '“따뜻한 유자차 좋아하니? 천천히 이야기하자.”', r: '“……유자차라니… 나쁜 분은 아니신 것 같네요, 선생님.”', d: 6 },
+              { t: '“겁먹지 말고 얌전히 앉아 있어.”', r: '“……무섭게 말씀하지 마세요, 선생님… 서운하고 떨리잖아요…”', d: -3 }
+            ]
+          },
+          h0: [
+            '3학년 학생회장 준서입니다, 선생님. 낯선 환경에서 혼자 조사하시느라 고생이 많으십니다.',
+            '후배들이 동요하지 않도록 제가 식사 시간과 인원 점검을 매일 확인하고 있습니다, 선생님.',
+            '선생님, 수사하시면서 불편한 점이나 필요한 물품이 있으면 언제든 저한테 말씀해 주세요.',
+            '3학년 맏형으로서 동생들이 무사히 집으로 돌아갈 수 있게 만드는 게 제 목표입니다, 선생님.',
+            '서류 정리하다가 잠깐 숨 돌리는 중이었습니다, 선생님. 잠깐 이야기 나누실까요?',
+            '책임감을 가지고 맡은 일을 끝까지 완수하는 것이 학생회장의 도리라고 생각합니다, 선생님.',
+            '교내 출입 명부와 비상열쇠 위치도 제가 정리해 두었으니 필요하시면 보여드리겠습니다, 선생님.',
+            '선생님께서 오신 덕분에 학생들도 조금씩 안정을 되찾고 있습니다. 감사드립니다, 선생님.'
+          ],
+          h1: [
+            '구름 한 점 없이 맑고 화창한 날씨를 제일 좋아합니다, 선생님. 시야가 탁 트이면 마음까지 정돈되거든요.',
+            '따뜻한 유자차 한 잔에 부드러운 치즈케이크 한 조각 곁들이는 게 제 유일한 휴식입니다, 선생님.',
+            '남들 챙기는 게 습관이 되다 보니 정작 제 것은 잘 못 챙기는데, 선생님께서는 저를 먼저 봐주시네요.',
+            '사실 누군가에게 서운한 일이 생겨도 티를 내면 분위기가 어색해질까 봐 그냥 웃어넘기는 편입니다.',
+            '맑게 갠 하늘 아래에서 산책하며 바람 쐬는 시간을 제일 좋아합니다, 선생님.',
+            '학생회 일에서 잠시 벗어나 선생님과 차 한잔 나누는 이 시간이 하루 중 가장 평화롭습니다.',
+            '제 사소한 취향까지 기억해 주시는 분은 선생님이 처음이라 내심 감동했습니다, 선생님.',
+            '오늘처럼 하늘이 맑은 날에는 왠지 좋은 소식이 들려올 것만 같습니다, 선생님.'
+          ],
+          h2: [
+            '선생님… 다들 저만 믿고 의지하는데 정작 저는 기댈 곳이 없어서 가끔 외롭고 서운할 때가 있습니다.',
+            '아무렇지 않은 척 웃고 있지만, 사실은 제가 비스트로 변해 모두를 실망시킬까 봐 속이 타들어 갑니다.',
+            '선생님께서 다른 사람과만 오래 이야기하시면, 괜히 혼자 서운해지다가도 티 안 내려고 애쓰게 됩니다…',
+            '학생회장이라는 자리가 가끔은 무거운 갑옷처럼 느껴져서 숨이 막힐 때가 있습니다, 선생님.',
+            '완벽해야 한다는 강박 때문에 정작 제 감정을 솔직하게 표현하는 법을 잊어버린 것 같습니다, 선생님.',
+            '밤늦게 학생회실에 혼자 남아 불을 끄면, 세상에 저 혼자 남겨진 것 같은 서글픔이 밀려옵니다.',
+            '서운해도 티 내지 않는 게 어른스러운 줄 알았는데, 선생님 앞에서는 자꾸 솔직해지고 싶어집니다.',
+            '선생님, 만약 내일 아침 제가 깨어나지 못한다면… 끝까지 모두를 부탁드려도 되겠습니까?'
+          ],
+          h3: [
+            '선생님, 이곳을 나가면 구름 한 점 없는 맑은 날에 선생님을 모시고 탁 트인 전망대에 올라가고 싶습니다.',
+            '탈출하고 나면 조용한 티룸에서 선생님께 따뜻한 유자차를 따라드리며 그동안 못다 한 이야기를 나누고 싶어요.',
+            '제가 대학에 가고 어른이 되어도, 선생님께는 언제나 가장 믿음직한 사람으로 남고 싶습니다.',
+            '이제는 서운하거나 힘든 일이 있으면 티 내지 않고 참는 대신 선생님께 솔직하게 말씀드리겠습니다!',
+            '선생님, 학교를 나간 뒤에도 제가 가끔 안부 여쭙고 찾아뵈어도 반갑게 맞아주실 건가요?',
+            '선생님께서 저를 한 명의 평범한 학생으로 아껴주셨기에 끝까지 버틸 수 있었습니다, 선생님.',
+            '구름 한 점 없는 저 맑은 하늘처럼, 우리의 미래도 환하게 빛날 거라 믿습니다, 선생님.',
+            '선생님과 함께라면 그 어떤 어둠도 두렵지 않습니다. 이제 저 교문 밖으로 함께 나아갑시다!'
+          ],
+          b0: [
+            '하암… 귀찮게 왜 먹잇감이 제 발로 찾아온 거야? 움직이기 싫으니까 그냥 가만히 서 있어.',
+            '여우불 쓸 힘도 아까우니까 자극하지 마… 눈 마주치면 홀려버릴 줄 알아.',
+            '나 지금 엄청 게으른 상태라서 사냥하기도 귀찮아. 대신 네가 내 심심풀이나 해줘.',
+            '꼬리 만지려고 가까이 오면 화상 입는다? …근데 좀 푹신해 보이긴 하지?',
+            '금방 갈 거면 아예 말 걸지도 마. 정들기 전에 가는 게 제일 서운하거든.',
+            '책임감이고 뭐고 다 귀찮아졌어… 그냥 누워서 뒹굴거릴래.',
+            '귀찮게 구는 녀석은 딱 질색인데… 넌 냄새가 나쁘지 않네.',
+            '할 말 없으면 빨리 가. 기다리게 만드는 것도 서운하니까.'
+          ],
+          b1: [
+            '구미호의 여우불 한번 볼래? 손끝에서 춤추는 금빛 불꽃인데… 구경시켜 주는 거니까 고마워해.',
+            '현혹의 술법은 눈만 마주쳐도 상대 마음을 꿰뚫어 볼 수 있어. 네가 날 좋아한다는 것도 다 보인다고?',
+            '원래 움직이는 거 세상에서 제일 귀찮아하는데, 네 발소리 들리면 꼬리가 먼저 살랑거려. 책임져.',
+            '아까 나 보자마자 말 안 걸고 다른 데부터 봤지? 나 지금 엄청 서운한 상태니까 빨리 달래줘.',
+            '꼬리 끝 살짝 빗질해 줄래? 귀찮아서 못 챙겼는데 네 손길이면 기분 좋을 것 같아.',
+            '하암… 낮잠 자려던 참인데 네가 왔으니까 특별히 눈 떠주는 거야.',
+            '서운한 거 참는 건 인간 시절에 질리도록 했어. 이제 다 티 낼 거니까 알아서 달래줘!',
+            '내일도 안 오면 진짜 크게 삐질 줄 알아! 약속해!'
+          ],
+          b2: [
+            '왜 구미호가 됐냐고? 남들 눈치 보느라 서운한 거 꾹꾹 눌러 참는 게 지겨워서, 당당하게 투정 부리고 싶었나 봐!',
+            '가끔 맑은 하늘 보며 서류 챙기던 기억이 스치긴 하는데… 지금은 네 무릎 베고 뒹굴거리는 게 백 배는 더 좋아!',
+            '다른 애들한테 웃어주지 마! 나 질투 많고 서운함도 잘 타는 거 알면서 왜 자꾸 딴 데 가?',
+            '오늘 나한테 이쁘다는 말 한 번도 안 해줬지? 나 지금 엄청 서운해서 꼬리 축 처졌어.',
+            '귀찮아서 아무것도 하기 싫은데, 네 손 잡는 것만큼은 절대 안 귀찮아.',
+            '꼬리 아홉 개 전부 네 주위에 둘러둘 거야! 그러면 딴 데 못 가잖아!',
+            '내가 게으름 피워도 너만은 다 받아줄 거지? 안 받아주면 서운해!',
+            '네 곁에 누워 있는 게 세상에서 제일 포근하고 행복해!'
+          ],
+          b3: [
+            '이제 다른 데는 절대 못 가! 영원히 내 옆에 누워서 나만 쓰다듬고 나만 이뻐해 줘! 딴 데 보면 서운해서 울 거야!',
+            '내 아홉 개 꼬리 전부 네 전용 이불이야! 다른 사람한텐 절대 안 빌려줄 거니까 나만 안아줘!',
+            '귀 뒤랑 턱 밑 계속 쓰다듬어 줘! 멈추면 바로 서운하다고 투정 부릴 거야!',
+            '세상 모든 게 다 귀찮아도 너 사랑하는 것만큼은 안 귀찮아! 너도 나만 사랑해 줘!',
+            '이름 불러줘! 준서라고 세상에서 제일 달콤하게 불러줘야 기분 안 상해!',
+            '평생 내 곁에서 나만 달래주고 나만 챙겨줘야 해! 약속 안 하면 삐질 거야!',
+            '다른 사람 쳐다보지도 마! 네 시선은 전부 내 거란 말이야!',
+            '사랑해! 영원히 나만 예뻐해 주고 내 투정 다 받아줘!'
+          ],
+          aga: [
+            [
+              '……처음 뵙는 분이라 좀 무서워요, 선생님… 아직 낯설어서 꼬리가 바짝 섰네요…',
+              '……가까이 오시면 놀라서 여우불 튀어버릴지도 몰라요, 선생님… 무서워요…',
+              '……아기 구미호라서 아직 꼬리도 작고 힘도 없어요, 선생님… 해치지 마세요…',
+              '……혼자 구석에 웅크리고 있었는데 갑자기 문 열려서 깜짝 놀랐어요, 선생님…',
+              '……나쁜 어른은 아니신 것 같은데… 아직 경계심이 안 풀려서 떨려요.',
+              '……귀 뒤가 간지러운데 무서워서 손도 못 대겠어요, 선생님…',
+              '……선생님 목소리가 다정해서 조금 진정되는데… 금방 가버리시면 서운할 것 같아요.',
+              '……천천히 말 걸어주셔서 감사해요, 선생님… 조금 안심됐어요!'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 선생님 곁에 있으니까 게으름 피워도 기분이 좋네요!',
+              '원래 움직이는 거 귀찮은데 선생님 오시는 소리 들리면 문 앞까지 마중 나가게 돼요!',
+              '아까 다른 친구 방 먼저 들르셨죠? 저 조금 서운할 뻔했어요, 선생님!',
+              '꼬리 끝 살짝 만져보실래요, 선생님? 선생님 손길이면 기분 좋을 것 같아요!',
+              '하암… 선생님 옆자리가 세상에서 제일 포근해서 자꾸 졸음이 와요!',
+              '여우불 작게 띄워봤어요! 선생님 보여드리려고 열심히 연습했어요!',
+              '아기 구미호인데도 귀엽다고 해주시는 선생님이 세상에서 제일 좋아요!',
+              '내일도 제일 먼저 저 보러 와주실 거죠, 선생님? 안 오시면 서운해요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 저 아기 구미호인데 서운함도 다 말하면서 어리광 부려도 돼요?',
+              '에헤헤, 선생님 무릎 베고 누워서 게으름 피우는 게 세상에서 제일 행복해요!',
+              '오늘 저 예쁘다는 말 아직 안 해주셨잖아요! 서운하니까 얼른 해주세요, 선생님!',
+              '귀 뒤랑 턱 밑 쓰다듬어 주시면 꼬리 살랑살랑 흔들어 드릴게요, 선생님!',
+              '다른 친구한테 오래 계시면 진짜 서운해서 꼬리 축 처질 거예요, 선생님!',
+              '선생님 옷자락 잡고 뒹굴거리는 게 세상에서 제일 재밌어요!',
+              '저 세상에서 제일 귀엽고 사랑스러운 아기 구미호 맞죠, 선생님?',
+              '영원히 선생님 옆에 누워서 투정 부릴래요! 좋아해요, 선생님!'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 준서는 선생님 아기니까요!',
+              '평생 선생님 옆에 누워서 나만 예뻐해 주셔야 해요! 딴 데 보면 서운해서 울 거예요!',
+              '제 꼬리 전부 선생님 전용 이불로 덮어드릴게요! 한 발짝도 떨어지지 마세요!',
+              '머리 쓰다듬는 손 멈추시면 바로 서운하다고 투정 부릴 거예요, 선생님!',
+              '이름 다정하게 백 번 불러주세요, 선생님! 그래야 기분이 안 상하죠!',
+              '세상 모든 게 다 귀찮아도 선생님 사랑하는 것만큼은 영원히 안 귀찮아요!',
+              '선생님 품에서 한 발짝도 안 나갈래요! 평생 제 곁에 있어 주세요!',
+              '사랑해요, 선생님! 세상에서 준서를 제일 많이 아껴주고 달래주세요!'
+            ]
+          ]
+        },
+        leo: {
+          agaFirst: {
+            q: '“……누, 누구세요…? ……어두운 구석에 혼자 있었는데… 다가오지 마세요, 선생님… 무서워요…”',
+            opts: [
+              { t: '“놀라게 해서 미안해, 리오. 새로 온 선생님이야. 곁에 있어 줄게.”', r: '“……선생님…? ……목소리가 차분해서 조금 안심돼요… 가지 마세요…”', d: 8 },
+              { t: '“어두운 곳에 혼자 있으면 외롭잖니. 천천히 이야기하자.”', r: '“……외로운 걸 알아봐 주시다니… 나쁜 분은 아니신 것 같아요, 선생님.”', d: 6 },
+              { t: '“구석에서 나와서 똑바로 서.”', r: '“……빛이 눈부시고 무서워요, 선생님… 죄송해요…”', d: -3 }
+            ]
+          },
+          h0: [
+            '하하, 반갑습니다 선생님! 3학년 방송부 리오예요. 처음엔 조금 낯가리는데 금방 편해지실 거예요!',
+            '학교 분위기가 너무 무거우면 다들 지치잖아요, 선생님. 그래서 제가 일부러 더 분위기를 띄우는 편이에요.',
+            '방송실 마이크는 꺼져 있지만, 교내 방송망 점검은 제가 매일 해두고 있어요, 선생님.',
+            '선생님, 오늘 표정 괜찮으신데요? 저랑 얘기하면 스트레스 싹 풀리실 겁니다!',
+            '처음엔 살짝 낯을 가려도 한 번 말 트면 제가 제일 편하실 거예요, 선생님.',
+            '농담 한마디라도 건네야 애들이 숨통이 트이니까요, 선생님. 분위기 메이커는 제 담당입니다!',
+            '혹시 교내 방송으로 전체 전달할 사항이 생기면 언제든 방송실로 오세요, 선생님!',
+            '선생님께서 웃으시니까 칙칙하던 복도가 한결 환해지네요! 오늘도 파이팅입니다, 선생님!'
+          ],
+          h1: [
+            '저는 밤에 헤드폰 끼고 잔잔한 재즈 음악 들으면서 치즈케이크 한 조각 먹는 게 제일 좋아요, 선생님.',
+            '다크 초콜릿처럼 겉은 쌉싸름해도 속은 진한 여운이 남는 게 제 취향이에요, 선생님.',
+            '선생님은 어떤 음악 자주 들으세요? 제가 방송실 믹서로 딱 맞춰서 틀어드리고 싶은데요!',
+            '사람들이 저를 마냥 밝은 쾌남으로만 보는데, 사실 혼자 조용히 사색하는 시간도 꽤 좋아해요.',
+            '어스름한 저녁노을 아래에서 좋아하는 플레이리스트 틀어놓고 멍때리는 시간이 제일 여유로워요, 선생님.',
+            '선생님 앞에서만은 억지로 텐션 안 끌어올려도 그냥 편하게 웃게 되네요.',
+            '음악 취향이 통하는 사람을 만나는 게 제일 반갑거든요, 선생님!',
+            '나중에 조용해지면 제가 아끼는 명반 한 장 꼭 들려드리고 싶어요, 선생님.'
+          ],
+          h2: [
+            '선생님… 다들 앞에서 쾌남인 척 웃고 떠드느라 사실 속으로는 우울하고 예민해져서 미칠 것 같을 때가 많아요.',
+            '밤에 방송실 암막 커튼을 치고 혼자 앉아 있으면, 세상에서 저만 동떨어진 것 같아 예민해져요, 선생님.',
+            '만약 제가 예민함을 못 이기고 비스트로 변해서 선생님을 해치게 되면 어쩌죠… 그게 너무 무섭습니다.',
+            '남들 편하게 해주려고 농담 던지다가도, 문득 아무도 제 진짜 속마음을 모른다는 생각에 서글퍼져요.',
+            '억지로 밝은 가면을 쓰고 웃는 게 사실은 매일 칼날 위를 걷는 것처럼 위태로워요, 선생님…',
+            '작은 소리에도 신경이 곤두서서 밤새 한숨도 못 자는 날이 늘어나고 있어요, 선생님.',
+            '외로움을 들키기 싫어서 더 시끄럽게 떠들었는데, 선생님 앞에서는 그 가면을 벗고 싶어집니다.',
+            '선생님, 제가 우울하고 예민한 본모습을 보여드려도 끝까지 곁에 있어 주실 건가요?'
+          ],
+          h3: [
+            '선생님, 이곳을 나가면 밤바다가 보이는 심야 드라이브하면서 제가 선곡한 음악을 선생님께 들려드리고 싶어요!',
+            '탈출하고 나면 조용한 재즈 바 구석 자리에서 선생님과 치즈케이크 나눠 먹으며 밤새 수다 떨고 싶어요.',
+            '제가 나중에 멋진 라디오 DJ가 되면, 첫 방송 게스트로 반드시 선생님을 모시고 싶어요, 선생님.',
+            '이제는 혼자 우울함을 삼키지 않고, 힘들 때마다 선생님께 솔직하게 기대겠습니다!',
+            '선생님, 학교를 떠난 뒤에도 제가 가끔 장난치며 연락드리면 언제든 반갑게 받아주실 거죠?',
+            '어둠 속에서 가면을 벗겨주신 건 선생님입니다. 진심으로 감사드립니다, 선생님.',
+            '선생님과 함께 듣는 음악이라면 어떤 멜로디든 세상에서 가장 따뜻한 노래가 될 거예요.',
+            '자, 이제 저 어두운 교문을 나서서 우리의 새로운 플레이리스트를 재생합시다, 선생님!'
+          ],
+          b0: [
+            '……다가오지 마. ……살아 있는 피 냄새… 머리가 지끈거려.',
+            '……빛이 너무 눈부셔. ……목마른데 건드리지 마.',
+            '……먹잇감 주제에 왜 안 도망쳐? ……귀찮고 신경 쓰이게.',
+            '……예민하니까 숨소리도 크게 내지 마.',
+            '……혼자 내버려 둬. ……아, 아니야. ……조금만 더 서 있다 가.',
+            '……어두운 구석이 편해. ……밝은 데로 끌어내지 마.',
+            '……송곳니 드러내기 전에 빨리 사라져.',
+            '……머리 아프니까 쓸데없는 말 걸지 마.'
+          ],
+          b1: [
+            '……뱀파이어의 야간 시야는 어둠 속에서도 네 표정이 다 보여. ……지금 날 동정하는 눈빛이야?',
+            '……송곳니가 서늘해서 자꾸 입술을 깨물게 돼. ……궁금해?',
+            '……밤의 정적 속에선 네 심장 뛰는 소리가 음악처럼 들려. ……그 소리만 들으면 예민한 게 풀려.',
+            '……억지로 웃는 가면 벗으니까 속은 편한데… 가끔 너무 가라앉아서 힘들어.',
+            '……어둠 속으로 숨어도 넌 날 찾아올 거야? ……안 오면… 좀 외로울 것 같아.',
+            '……차가운 밤공기가 익숙해졌는데, 네 온기는 자꾸 신경 쓰여.',
+            '……예민해서 잠도 안 오는데, 네가 옆에서 조용히 얘기해 주면 편해져.',
+            '……내일 밤에도… 또 보러 올 거지? ……기다리게 만들지 마.'
+          ],
+          b2: [
+            '……왜 뱀파이어가 됐냐고? 매일 밝은 척 웃으면서 속으로 썩어가는 게 한계라서… 차가운 밤이 되어버렸어.',
+            '……밤에 음악 들으며 쉬던 기억이 스치는데… 지금은 그냥 네 곁이 아니면 너무 외로워.',
+            '……다른 애들한테 가지 마. ……나 예민해서 네가 딴 사람 보면 속이 다 타들어 간다고.',
+            '……손끝이 얼음장처럼 차가운데… 네 볼에 잠깐만 대봐도 돼?',
+            '……우울하고 예민한 나라도… 끝까지 버리지 않을 거지?',
+            '……혼자 어둠 속에 남겨지는 게 세상에서 제일 싫어… 가지 마.',
+            '……네 심장 소리만 들리면 불안하고 우울한 게 전부 사라져.',
+            '……가면 벗은 내 모습까지 받아주는 건 세상에 너뿐이야.'
+          ],
+          b3: [
+            '……가지 마. ……나 혼자 두면 외로워서 미쳐버릴 거야… 영원히 내 옆에서 나만 안아주고 나만 이뻐해 줘.',
+            '……네 심장 소리랑 온기만 있으면 영원한 밤이라도 행복해. ……평생 내 곁에 갇혀 있어 줘.',
+            '……머리 쓰다듬어 주면서 외롭지 않다고 속삭여 줘. ……멈추면 안 돼.',
+            '……세상 모든 빛이 사라져도 상관없어. ……너만 내 품에 있으면 충분해.',
+            '……이름 불러줘. ……리오라고 다정하게 불러줘야 마음이 안 무너져.',
+            '……다른 사람 쳐다보지도 마. ……예민해져서 아무도 가까이 못 오게 할 거니까.',
+            '……영원히 내 품에 안겨서 내 노래만 들어줘. ……약속해.',
+            '……사랑해. ……평생 외롭지 않게 내 곁에 묶어둘 거야.'
+          ],
+          aga: [
+            [
+              '……처음 뵙는 분이라 좀 무서워요, 선생님… 어두운 데서 자꾸 웅크리게 되네요…',
+              '……빛이 너무 눈부시고 낯설어서 심장이 예민하게 뛰어요, 선생님…',
+              '……아기 뱀파이어라서 송곳니도 조그만데… 무섭게 굴지 말아 주세요, 선생님…',
+              '……혼자 커튼 뒤에 숨어 있었는데 갑자기 다가오셔서 놀랐어요, 선생님…',
+              '……우울하고 예민해 보여도 나쁜 애는 아니에요… 해치지 마세요, 선생님…',
+              '……금방 가버리실까 봐 무서워서 말도 잘 안 나와요, 선생님…',
+              '……선생님 목소리가 잔잔한 음악 같아서 조금 안심이 돼요…',
+              '……어두운 구석까지 찾아와 주셔서 감사해요, 선생님… 조금 진정됐어요.'
+            ],
+            [
+              '선생님, 아까보다 덜 무서워졌어요! 선생님 곁에 있으니까 예민했던 마음도 조금 풀리네요!',
+              '선생님 심장 뛰는 소리가 잔잔한 재즈 음악처럼 포근해서 자꾸 듣고 싶어요!',
+              '원래 어두운 곳만 좋아했는데, 선생님이 계신 곳이라면 밝은 데도 괜찮을 것 같아요!',
+              '손끝이 차가운데 선생님이 잠깐만 잡아주시면 안 돼요? 외로워서 그래요…',
+              '억지로 웃지 않아도 선생님 앞에서는 자연스럽게 미소가 지어져요!',
+              '선생님 발소리만 들려도 우울했던 기분이 눈 녹듯 사라져요!',
+              '아기 뱀파이어인데도 귀엽다고 해주시는 선생님이 세상에서 제일 좋아요!',
+              '내일도 혼자 두지 말고 꼭 보러 와주실 거죠, 선생님? 약속이에요!'
+            ],
+            [
+              '선생님, 진짜 좋은 분이시네요! 저 아기 뱀파이어인데 외롭다고 어리광 부려도 돼요?',
+              '으응, 선생님 품이 세상에서 제일 따뜻해서 차가운 기운이 다 녹아내려요!',
+              '머리 쓰다듬어 주시면서 외롭지 않다고 한 번만 더 속삭여 주세요, 선생님!',
+              '다른 친구한테 오래 가시면 예민해져서 옷자락 꼭 붙잡고 안 놔줄 거예요, 선생님!',
+              '선생님 곁에 딱 붙어 있으면 밤이 찾아와도 하나도 안 무섭고 행복해요!',
+              '저 세상에서 제일 귀엽고 사랑스러운 아기 뱀파이어 맞죠, 선생님?',
+              '손 놓지 마세요, 선생님! 평생 선생님 곁에서 어리광만 부릴래요!',
+              '영원히 선생님 품에서 잠들고 싶어요! 좋아해요, 선생님!'
+            ],
+            [
+              '선생님! 다른 데 보지 마시고 저만 봐주세요! 리오는 선생님 아기니까요!',
+              '혼자 두시면 외로워서 미쳐버릴 거예요! 평생 선생님 품에 갇혀 있을래요!',
+              '다른 사람 쳐다보지도 마세요, 선생님! 저는 오직 선생님만 바라보잖아요!',
+              '머리 쓰다듬는 손 멈추시면 바로 서운하고 외로워서 울어버릴 거예요, 선생님!',
+              '이름 다정하게 백 번 불러주세요, 선생님! 그래야 마음이 안 무너져요!',
+              '세상 모든 빛이 사라져도 선생님만 내 곁에 있으면 영원히 행복해요!',
+              '선생님 품에서 한 발짝도 안 떨어질 거예요! 평생 제 곁에 있어 주세요!',
+              '사랑해요, 선생님! 세상에서 리오를 제일 많이 아껴주고 안아주세요!'
+            ]
+          ]
+        }
+      };
+
+      /* Build Validated Scenario Objects ({ q, opts: [{ t, r, d }, ...] }) */
+      function buildAllDialogueSets() {
+        var out = {};
+        var ids = Object.keys(CHAR_DB);
+
+        ids.forEach(function (id) {
+          var d = CHAR_DB[id];
+          if (id === 'geonwoo') {
+            var gList = [];
+            for (var i = 0; i < 8; i++) {
+              gList.push({
+                q: '“선생님, 보건위원회 건우입니다. 해독제 배합과 교내 안전 점검(' + (i + 1) + '차 기록)을 마쳤습니다.”',
+                opts: [
+                  { t: '“든든한 조력자가 있어 정말 고마워, 건우야.”', r: '“말씀만으로도 힘이 납니다, 선생님. 끝까지 함께하겠습니다.”', d: 8 },
+                  { t: '“시약 관리도 꼼꼼히 부탁할게.”', r: '“철저히 검증하겠습니다, 선생님.”', d: 5 },
+                  { t: '“무리해서 나서진 마.”', r: '“알겠습니다, 신중히 움직이겠습니다 선생님.”', d: -2 }
+                ]
+              });
+            }
+            out[id] = {
+              agaFirst: {
+                q: '“……누, 누구시죠…? ……보건실 구석에 숨어 있었는데… 다가오지 마세요, 선생님…”',
+                opts: [
+                  { t: '“무서워하지 마, 건우야. 새로 온 선생님이란다.”', r: '“……선생님이셨군요… 조금 안심이 됩니다.”', d: 8 },
+                  { t: '“따뜻한 차 한잔 마시며 진정하자.”', r: '“……감사합니다, 선생님.”', d: 6 },
+                  { t: '“겁먹지 말고 얌전히 있어.”', r: '“……죄송합니다, 선생님…”', d: -3 }
+                ]
+              },
+              human: [gList, gList, gList, gList],
+              beast: [gList, gList, gList, gList],
+              cured: gList,
+              aga: [gList, gList, gList, gList]
+            };
+            return;
+          }
+
+          var src = CHAR_CONTENT[id];
+
+          function makeTierScenarios(prompts, posChoices, posReplies, negChoices, negReplies, posDelta, negDelta) {
+            return prompts.map(function (promptStr, idx) {
+              var p1 = posChoices[idx % posChoices.length];
+              var p2 = posChoices[(idx + 1) % posChoices.length];
+              var n1 = negChoices[idx % negChoices.length];
+              return {
+                q: '“' + promptStr + '”',
+                opts: [
+                  { t: '“' + p1 + '”', r: '“' + posReplies[idx % posReplies.length] + '”', d: posDelta },
+                  { t: '“' + p2 + '”', r: '“' + posReplies[(idx + 2) % posReplies.length] + '”', d: Math.max(4, posDelta - 2) },
+                  { t: '“' + n1 + '”', r: '“' + negReplies[idx % negReplies.length] + '”', d: negDelta }
+                ]
+              };
+            });
+          }
+
+          var hTiers = [
+            makeTierScenarios(
+              src.h0,
+              ['반갑네, ' + d.name + '. 네 진심이 잘 전해져.', '선생님이 늘 고맙고 든든하게 생각해.', '앞으로도 편하게 이야기 나누자, ' + d.name + '.', '네가 있어 학교 분위기가 한결 밝아지네.'],
+              ['감사합니다, 선생님! 말씀만 들어도 힘이 불끈 나네요!', '선생님과 대화하니까 마음이 한결 편해집니다, 선생님!', '믿어주셔서 정말 고마워요, 선생님! 더 열심히 할게요!', '선생님께서 그렇게 말씀해 주시니 기분이 최고예요!'],
+              ['긴장 풀지 말고 주변 경계부터 해.', '잡담은 줄이고 본론만 간단히 하자.', '쓸데없이 돌아다니지 말고 조심해.'],
+              ['알겠습니다, 유념하겠습니다 선생님.', '죄송합니다, 제가 말이 길었네요 선생님.', '네, 조심해서 행동하겠습니다 선생님.'],
+              8, -3
+            ),
+            makeTierScenarios(
+              src.h1,
+              [d.name + '만의 취향과 매력이 느껴져서 참 좋네.', '선생님도 그 시간 참 좋아해. 다음에 함께하자.', '이야기만 들어도 마음이 평온해지는 기분이야.', '네가 좋아하는 것들을 들으니 한층 가까워진 것 같아.'],
+              ['선생님이 그렇게 말씀해 주시니 기분이 정말 좋네요!', '통하는 분이셔서 다행입니다, 선생님! 약속하신 거예요!', '다음에 기회가 오면 꼭 같이 즐겨요, 선생님!', '선생님과 나누는 시간이 제겐 제일 소중합니다!'],
+              ['지금은 그런 여유 부릴 상황이 아니야.', '취향 얘기는 나중에 하고 수사에 집중하자.', '적당히 조절하는 게 좋겠어.'],
+              ['맞습니다, 정신 차리겠습니다 선생님.', '죄송합니다, 분위기 파악을 못 했네요 선생님.', '알겠습니다, 주의하겠습니다 선생님.'],
+              8, -3
+            ),
+            makeTierScenarios(
+              src.h2,
+              ['혼자 짊어지지 마, ' + d.name + '. 선생님이 끝까지 지킬게.', '선생님 앞에서는 약한 모습 보여도 괜찮아.', '두려워하지 마. 반드시 함께 살아나갈 거야.', '네 솔직한 마음을 들려줘서 정말 고마워, ' + d.name + '.'],
+              ['……감사합니다, 선생님. 그 한마디면 버틸 수 있습니다.', '선생님 덕분에 꽉 막혔던 가슴이 조금 뚫렸어요… 고마워요.', '선생님을 믿고 끝까지 포기하지 않겠습니다, 선생님!', '선생님이 제 곁에 계신다는 사실만으로 큰 위로가 됩니다.'],
+              ['약한 소리 하지 말고 마음을 다잡아.', '이상 징후가 보이면 즉시 격리할 수밖에 없어.', '겁먹는다고 달라지는 건 아무것도 없어.'],
+              ['……네, 그게 맞습니다 선생님. 다시 기운 내겠습니다.', '죄송합니다, 흔들리지 않도록 다잡겠습니다 선생님.', '……맞는 말씀이지만, 자꾸 떨리는 건 어쩔 수가 없네요, 선생님.'],
+              9, -3
+            ),
+            makeTierScenarios(
+              src.h3,
+              ['그날이 오면 제일 먼저 함께하자, ' + d.name + '.', '선생님에게도 네가 가장 소중한 사람이야.', '끝까지 이 손 놓지 않고 함께 걸어 나가자.', '네 꿈이 이루어지는 순간을 선생님이 꼭 지켜볼게.'],
+              ['약속하신 겁니다, 선생님! 그날만 손꼽아 기다릴게요!', '선생님을 만난 게 제 인생 가장 큰 행운입니다, 선생님!', '네, 선생님! 마지막 순간까지 절대 이 손 놓지 않겠습니다!', '선생님과 함께라면 그 어떤 미래도 두렵지 않아요!'],
+              ['일단 무사히 탈출하는 게 최우선이야.', '방심은 금물이니까 끝까지 긴장하자.', '현실적인 계획부터 차근차근 세우자.'],
+              ['물론입니다, 끝까지 집중하겠습니다 선생님.', '네, 선생님 말씀대로 침착하게 움직이겠습니다!', '맞아요, 조금만 더 힘내서 꼭 함께 나가요 선생님!'],
+              9, -2
+            )
+          ];
+
+          var bTiers = [
+            makeTierScenarios(
+              src.b0,
+              ['해치지 않아, ' + d.name + '. 천천히 숨만 고르자.', '선생님은 네 곁에 조용히 앉아 있을게.', '겁먹을 필요 없어. 차분히 이야기하자.', '네가 진정될 때까지 기다려 줄게.'],
+              ['……이상한 놈. ……좀 더 여기 있어.', '……그래, 네 목소리는 거슬리지 않네.', '……흥, 얌전히 있으면 안 건드릴게.', '……바보 같긴. ……조금만 더 옆에 있어.'],
+              ['당장 얌전히 굴어.', '협박해도 소용없어.', '물러서지 않으면 제압할 거야.'],
+              ['……시끄러워! 가까이 오지 마!', '……두고 보자고, 후회할 거야!', '……꺼져! 꼴도 보기 싫으니까!'],
+              8, -3
+            ),
+            makeTierScenarios(
+              src.b1,
+              ['정말 신비롭고 대단한 힘이네, ' + d.name + '.', '선생님이 옆에서 잘 지켜볼게.', '내일도 꼭 보러 올게, 약속해.', '네 이야기를 들으니 한결 가까워진 기분이야.'],
+              ['하하, 역시 보는 눈이 있네! 너한테만 보여주는 거야.', '……고마워. 네가 오면 기분이 좋아져.', '약속했다! 안 오면 밤에 찾아갈 줄 알아!', '……흥, 듣기 싫진 않네. 또 와.'],
+              ['위험하니까 그만해.', '쓸데없는 장난치지 마.', '능력 자랑은 그쯤 해둬.'],
+              ['……흥, 재미없게 구네!', '……내 맘대로 할 거야, 참견 마!', '……서운하게 구네, 진짜!'],
+              8, -3
+            ),
+            makeTierScenarios(
+              src.b2,
+              ['이제 혼자 외로워하지 마, 선생님이 곁에 있을게.', '지금의 ' + d.name + '도 선생님은 진심으로 아껴.', '원하는 만큼 다 투정 부려도 괜찮아.', '네 마음 전부 선생님이 받아줄게.'],
+              ['……진짜? 그럼 평생 내 옆에 있어야 해.', '……네 곁이 세상에서 제일 따뜻해.', '……책임져, 이제 너 없인 못 산단 말이야.', '……고마워. 절대 나 버리고 가면 안 돼.'],
+              ['투정 좀 그만 부려.', '어린애처럼 굴지 마.', '과거에 얽매이지 마.'],
+              ['……서운해, 미워할 거야!', '……네가 내 마음을 알아?!', '……다 똑같아, 나 혼자 둘 거면서!'],
+              9, -3
+            ),
+            makeTierScenarios(
+              src.b3,
+              ['평생 ' + d.name + ' 곁에서 나만 바라보고 아껴줄게.', '선생님 마음은 전부 네 거야, 약속해.', '다정하게 머리를 쓰다듬어 줄게.', '어디 안 가. 영원히 함께 있어 줄게.'],
+              ['약속했어! 이제 넌 영원히 내 거야, 절대 안 놔줄래!', '으응, 너무 행복해… 영원히 내 옆에 있어!', '심장 녹아내려… 평생 나만 이뻐해 줘!', '사랑해… 세상에서 너밖에 없단 말이야!'],
+              ['집착하지 마.', '잠깐 떨어져서 숨 좀 쉬자.', '위험한 생각은 그만해.'],
+              ['싫어, 절대 안 놓아줄 거야!', '넌 내 거란 말이야, 딴 데 못 가!', '……서운해, 왜 자꾸 밀어내?!'],
+              9, -3
+            )
+          ];
+
+          var curedPrompts = [
+            '해독제 덕분에 인간으로 돌아왔는데도… 선생님 곁에 꼭 붙어 있고 싶어서 아직 비스트인 척 어리광 부려도 돼요, 선생님?',
+            '선생님, 저 아직 비스트 시절 기운이 살짝 남은 것 같으니까… 머리 한 번만 더 쓰다듬어 주시면 안 돼요?',
+            '비스트였을 때 엉망으로 굴어서 너무 죄송해서… 지금 100배 더 다정하게 어리광 부릴래요, 선생님!',
+            '선생님, 혼자 두면 또 흔들릴지도 모르니까 탈출할 때까지 한 발짝도 떨어지지 말아 주세요!',
+            '인간으로 돌아오니까 선생님 온기가 더 선명하게 느껴져서 눈물 날 것 같아요, 선생님…',
+            '선생님 옷깃 끝자락 살짝만 잡고 걸어도 될까요? 아직 조금 어리광 부리고 싶어서요, 선생님!',
+            '끝까지 포기하지 않고 해독제를 만들어 주신 선생님은 제 인생의 구원자예요, 선생님!',
+            '이제 두려울 게 하나도 없어요! 선생님 손을 꼭 잡고 저 교문 밖으로 함께 나아가요, 선생님!'
+          ];
+          var curedList = makeTierScenarios(
+            curedPrompts,
+            ['얼마든지 어리광 부려, ' + d.name + '. 선생님이 다 받아줄게.', '다정하게 머리를 쓰다듬어 줄게, ' + d.name + '.', '잘 버텨줘서 정말 고마워. 끝까지 함께 가자.'],
+            ['헤헤, 역시 선생님 손길이 최고의 해독제네요! 감사해요, 선생님!', '에헤헤, 치료 완료됐어요! 평생 선생님 곁에 있을래요!', '네, 선생님! 정말 세상에서 제일 행복해요!'],
+            ['이제 완전히 나았잖아.', '조금만 참자.'],
+            ['그래도 선생님 앞에서는 조금만 더 어리광 부릴래요!', '에이, 한 번만 더 받아주세요 선생님!'],
+            8, -2
+          );
+
+          var agaTiers = src.aga.map(function (prompts, tIdx) {
+            var pSet = [
+              ['무서워하지 마, ' + d.name + '. 선생님이 따뜻하게 감싸줄게.', '천천히 숨 고르자. 선생님은 절대 해치지 않아.'],
+              [d.name + '가 편안해져서 정말 다행이야.', '선생님이 늘 곁에서 지켜줄게, ' + d.name + '.'],
+              ['이리 와, 선생님이 꼭 안아줄게.', '얼마든지 어리광 부려, ' + d.name + '. 다 받아줄게.'],
+              ['선생님은 ' + d.name + '만 바라볼게, 약속해.', '영원히 ' + d.name + ' 곁에 함께 있어 줄게.']
+            ][tIdx];
+            var rSet = [
+              ['……선생님 목소리가 따뜻해서 조금 안심돼요… 도망 안 갈게요.', '……감사해요, 선생님… 조금 용기가 났어요.'],
+              ['헤헤, 선생님 곁이 세상에서 제일 포근하고 좋아요!', '내일도 꼭 저 보러 와주셔야 해요, 선생님!'],
+              ['으응, 선생님 손길 너무 좋아요! 영원히 어리광 부릴래요!', '선생님이 세상에서 제일 좋아요! 평생 안 떨어질래요!'],
+              ['진짜죠, 선생님?! 선생님 품에서 절대 안 떨어질 거예요!', '사랑해요, 선생님! 평생 ' + d.name + '만 예뻐해 주세요!']
+            ][tIdx];
+            var nSet = [
+              ['겁먹지 말고 가만히 있어.', '떨지 말고 똑바로 대답해.'],
+              ['너무 들뜨지 마.', '적당히 거리를 두자.'],
+              ['어리광 그만 부려.', '투정 부리지 마.'],
+              ['숨 좀 쉬자.', '잠깐 떨어져 있자.']
+            ][tIdx];
+            var nrSet = [
+              ['……죄송해요 선생님… 무서워서 자꾸 떨려요…', '……가까이 오지 마세요, 선생님…'],
+              ['우웅… 알겠어요, 선생님…', '조금만 떨어져 있을게요, 선생님…'],
+              ['힝, 서운해요 선생님…', '우웅, 한 번만 더 안아주세요 선생님…'],
+              ['싫어요, 선생님만 볼 거예요!', '절대 안 떨어질 거예요, 선생님!']
+            ][tIdx];
+            return makeTierScenarios(prompts, pSet, rSet, nSet, nrSet, 9, -3);
+          });
+
+          out[id] = {
+            agaFirst: src.agaFirst,
+            human: hTiers,
+            beast: bTiers,
+            cured: curedList,
+            aga: agaTiers
+          };
+        });
+
+        return out;
+      }
+
+      var ALL_DIALOGUES = buildAllDialogueSets();
+
+      /* Evening Nomination Reactions (State x Affinity x Antidote Mentioned x Character Personality) */
+      function getNominationReaction(id, c) {
+        var aff = clampAffinity(c.aff);
+        var d = CHAR_DB[id];
+        if (S && S.agaMode) {
+          if (aff < 20) return '“……처음 뵙는 분이라 아직 무서워요, 선생님… 갑자기 다가오지 말아 주세요…”';
+          if (aff < 60) return '“선생님, 아까보다 덜 무서워졌어요! 저를 선택해 주신 거예요? 자꾸 두근거려요!”';
+          if (aff < 100) return '“헤헤, 선생님 진짜 좋은 분이에요! ' + d.name + ' 옆에 있어 주실 거죠? 더 어리광 부릴래요!”';
+          return '“선생님! 다른 데 보지 마시고 ' + d.name + '만 봐주세요! 선생님 아기니까 절대 안 떨어질 거예요!”';
+        }
+        if (isBeastActiveNow(c)) {
+          var ment = !!c.antidoteMentioned;
+          if (aff < 20) {
+            var bLow = {
+              sanghyun: '“……비스트니까 이런 차가운 곳에 처박히는 게 당연하지. ……넣을 거면 빨리 넣고 꺼져, 꼴도 보기 싫으니까.”',
+              anshin: '“하, 괴물 취급하면서 여기 가둬놓고 또 넣겠다고? 넣을 거면 빨리 넣어, 나도 네 얼굴 꼴도 보기 싫으니까!”',
+              xinlong: '“크르릉… 비스트니까 여기 갇혀 있는 게 맞지! 가둘 거면 빨리 가둬, 나도 네 얼굴 보기 싫어!”',
+              sangwon: '“흥, 마녀니까 당연히 이런 방에 처박혀 있어야지? 넣을 거면 빨리 문 닫고 나가, 꼴도 보기 싫으니까!”',
+              arno: '“악마니까 이런 어두운 방에 갇혀 있는 게 당연하지! 빨리 넣고 가버려, 나도 너 보기 싫거든!”',
+              junseo: '“하암… 비스트니까 여기 처박혀 있는 게 맞겠지. 가둘 거면 빨리 가둬, 나도 네 꼴 보기 싫으니까.”',
+              leo: '“……흡혈귀니까 어두운 독방에 처박히는 게 어울리지. ……빨리 넣고 꺼져, 얼굴 보기도 역겨우니까.”'
+            };
+            return bLow[id] || bLow.sanghyun;
+          }
+          if (aff < 60) {
+            var bMid = {
+              sanghyun: '“……진짜 답답하네. ……아무리 내가 비스트라지만 한 번 깨어난 놈은 두 번 사고 안 쳐. ……바보같이 왜 또 날 골라?”',
+              anshin: '“어이, 진짜 답답하게 구네! 아무리 내가 비스트라지만 두 번은 사고 안 친다고 몇 번을 말해!”',
+              xinlong: '“아우, 진짜 바보 같아! 내가 비스트긴 해도 한 번 변했으면 두 번은 안 변한다고 알려줬잖아!”',
+              sangwon: '“하, 정말 비효율적이고 답답하네! 마녀가 한 번 각성했으면 두 번은 사고 안 친다고 몇 번을 설명해야 알아들어?”',
+              arno: '“에이, 진짜 바보 같아! 아무리 내가 악마라지만 두 번 연속 사고 치진 않는다고! 답답해 죽겠네!”',
+              junseo: '“하암… 진짜 답답한 사람이네. 구미호가 한 번 깨어났으면 두 번은 사고 안 친다고 알려줬잖아.”',
+              leo: '“……진짜 답답하군. ……뱀파이어가 한 번 본능을 드러냈으면 두 번은 안 친다고 몇 번을 말해.”'
+            };
+            return bMid[id] || bMid.sanghyun;
+          }
+          if (aff < 100) {
+            if (!ment) {
+              var bHiNo = {
+                sanghyun: '“……이미 여기 있는데 또 가두는 거야? ……서운해. ……그러면 냉기 결계로 장난쳐서 꼼짝 못 하게 만들 거야, 후훗.”',
+                anshin: '“어이, 이미 여기 있는데 또 가두는 거야? 엄청 서운한데! 그럼 괴력 장난으로 문짝 뜯어버릴 거다, 신나네!”',
+                xinlong: '“우웅, 이미 여기 있는데 또 가두는 거야? 서운해! 그러면 하울링이랑 발톱 장난으로 깜짝 놀라게 해줄 거야!”',
+                sangwon: '“뭐야, 이미 여기 있는데 또 가두는 거야? 진짜 서운하네! 그러면 마녀 환각 장난 걸어서 골탕 먹일 거야, 재밌겠다!”',
+                arno: '“힝, 이미 여기 있는데 또 가두는 거야? 서운해! 그러면 그림자 촉수 장난으로 간지럼 태워서 꼼짝 못 하게 할 거야!”',
+                junseo: '“이미 여기 있는데 또 가두는 거야? 진짜 서운하네… 그러면 여우불 장난으로 홀려버릴 거야, 후훗.”',
+                leo: '“……이미 여기 있는데 또 가두는 거야? ……서운해. ……그러면 어둠 속으로 숨어서 깜짝 놀라게 장난칠 거야.”'
+              };
+              return bHiNo[id] || bHiNo.sanghyun;
+            } else {
+              var bHiMent = {
+                sanghyun: '“……이미 여기 있는데 또 가두는 거야? ……서운해. ……그것보다 약속한 해독제는 언제 가져올 거야? ……빨리 보고 싶단 말이야.”',
+                anshin: '“이미 여기 있는데 또 가두는 거야? 서운하네! 그보다 네가 말한 해독제는 언제 가져오는 거야? 궁금해서 빨리 보고 싶다고!”',
+                xinlong: '“우웅, 이미 여기 있는데 또 가두는 거야? 서운해! 네가 말해준 해독제는 언제 가져올 거야? 빨리 보고 싶단 말이야!”',
+                sangwon: '“이미 여기 있는데 또 가두는 거야? 서운하네! 네가 말해준 해독제는 언제 가져오는 거야? 실험 결과 궁금해서 빨리 보고 싶다고!”',
+                arno: '“힝, 이미 여기 있는데 또 가두는 거야? 서운해! 네가 말해준 해독제는 언제 가져올 거야? 궁금해서 빨리 보고 싶단 말이야!”',
+                junseo: '“이미 여기 있는데 또 가두는 거야? 서운하네… 네가 말해준 해독제는 언제 가져오는 거야? 궁금해서 빨리 보고 싶단 말이야.”',
+                leo: '“……이미 여기 있는데 또 가두는 거야? ……서운해. ……그보다 네가 말한 해독제는 언제 가져오는 거야? ……빨리 보고 싶어.”'
+              };
+              return bHiMent[id] || bHiMent.sanghyun;
+            }
+          }
+          if (!ment) {
+            var bMaxNo = {
+              sanghyun: '“……내가 이 안에 있으면 계속 내 옆에 있어 줄 거지? ……딴 데 안 가고 나만 이뻐해 주면 어디든 좋아.”',
+              anshin: '“내가 여기 안에 있으면 계속 내 옆에 붙어 있을 거지? 너만 내 곁에 있으면 어디든 상관없어!”',
+              xinlong: '“내가 여기 안에 있으면 계속 내 옆에 있어 줄 거지? 너만 내 곁에 있으면 나도 착하게 있을래!”',
+              sangwon: '“내가 이 안에 있으면 계속 내 옆에 있어 줄 거지? 너만 내 곁에서 내 얘기 들어주면 어디든 좋아!”',
+              arno: '“내가 여기 안에 있으면 계속 내 옆에 있어 줄 거지? 무서우니까 너만 내 곁에 딱 붙어 있어 줘!”',
+              junseo: '“내가 여기 안에 있으면 계속 내 옆에 있어 줄 거지? 너만 내 곁에 있으면 서운할 일도 없으니까.”',
+              leo: '“……내가 이 안에 있으면 계속 내 옆에 있어 줄 거지? ……너만 내 곁에 있으면 외롭지 않으니까.”'
+            };
+            return bMaxNo[id] || bMaxNo.sanghyun;
+          } else {
+            var bMaxMent = {
+              sanghyun: '“……내가 언제 또 괴물이 돼서 너를 다치게 할지 너무 무서워… 차라리 빨리 나를 다시 격리해 줘, 부탁이야.”',
+              anshin: '“내가 언제 이성을 잃고 너를 공격할지 너무 불안해… 차라리 빨리 나를 다시 격리실에 가둬줘, 부탁이다!”',
+              xinlong: '“내가 언제 괴물로 폭주해서 너를 해칠지 너무 무서워… 차라리 빨리 나를 다시 격리해 줘, 제발!”',
+              sangwon: '“내가 언제 주술을 못 이기고 너를 해칠지 너무 불안해… 차라리 빨리 나를 다시 격리해 줘, 부탁이야!”',
+              arno: '“내가 언제 괴물이 돼서 너를 다치게 할지 너무 무서워… 차라리 빨리 나를 다시 격리해 줘, 제발!”',
+              junseo: '“내가 언제 이성을 잃고 너를 해칠지 너무 불안해… 차라리 빨리 나를 다시 격리해 줘, 부탁할게.”',
+              leo: '“……내가 언제 피에 굶주린 괴물이 돼서 너를 다치게 할지 너무 두려워… 차라리 빨리 나를 다시 격리해 줘.”'
+            };
+            return bMaxMent[id] || bMaxMent.sanghyun;
+          }
+        }
+        if (c.isolatedDays > 0) {
+          if (aff < 20) return '“이미 괴물 취급하면서 여기다 처넣었으면서 또 넣을 생각이야?! 진짜 열받게 하네, 선생님!”';
+          if (aff < 60) return '“이미 격리돼서 방 안에 가만히 있었는데 또 저를 지목하시는 거예요?! 진짜 황당하네요, 선생님!”';
+          if (aff < 100) return '“아직도 저를 못 믿으시겠어요, 선생님…? 진짜 여기서 한 발짝도 안 나가고 가만히 있었어요, 제발 믿어주세요!”';
+          return '“……내가… 비스트였다는 거야…? ……말도 안 돼…….”';
+        }
+        if (aff < 20) return '“하?! 초면에 다짜고짜 왜 저를 비스트로 지목하시는 거예요, 선생님?! 진짜 불쾌하네요!”';
+        if (aff < 60) return '“어, 저, 저요?! 갑자기 저를 지목하시다니 당황스럽네요, 선생님… 저는 절대 비스트가 아니에요, 다시 생각해 주세요!”';
+        if (aff < 100) return '“왜, 왜 그러세요 선생님…?! 저 정말 아니에요, 떨려서 숨이 안 쉬어져요… 제발 저 좀 믿어주세요!”';
+        return '“흑… 선생님, 저 진짜 비스트 아니에요… 제발 믿어주세요… 혼자 차가운 격리실에 있기 너무 무서워요, 제발 살려주세요…!”';
+      }
+
+      /* Global State */
+      var setupState = {
+        gender: 'F',
+        diff: '보통',
+        codes: { geonwoo: false, truth: false, antidote: false, aga: false }
+      };
+
+      var meta = loadMeta();
+      var S = null;
+      var currentTab = 'roster';
+      var ivState = { charId: null, subTab: 'talk', giftOpen: false, lastReply: '', activeScenario: null };
+
+      function loadMeta() {
+        try {
+          var raw = localStorage.getItem(META_KEY);
+          if (raw) {
+            var p = JSON.parse(raw);
+            return {
+              unlockedEndings: Array.isArray(p.unlockedEndings) ? p.unlockedEndings : [],
+              geonwooUnlocked: !!p.geonwooUnlocked,
+              agaUnlocked: !!p.agaUnlocked
+            };
+          }
+        } catch (e) {}
+        return { unlockedEndings: [], geonwooUnlocked: false, agaUnlocked: false };
+      }
+
+      function saveMeta() {
+        try { localStorage.setItem(META_KEY, JSON.stringify(meta)); } catch (e) {}
+      }
+
+      function loadSlots() {
+        try {
+          var raw = localStorage.getItem(SLOTS_KEY);
+          if (raw) {
+            var arr = JSON.parse(raw);
+            if (Array.isArray(arr) && arr.length === 8) return arr;
+          }
+        } catch (e) {}
+        return [null, null, null, null, null, null, null, null];
+      }
+
+      function saveSlots(slots) {
+        try { localStorage.setItem(SLOTS_KEY, JSON.stringify(slots)); } catch (e) {}
+      }
+
+      function toast(msg) {
+        var box = document.getElementById('toastBox');
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.add('show');
+        clearTimeout(box._timer);
+        box._timer = setTimeout(function () { box.classList.remove('show'); }, 2400);
+      }
+
+      function showScreen(id) {
+        ['title-screen', 'game-screen', 'ending-screen'].forEach(function (sid) {
+          var el = document.getElementById(sid);
+          if (!el) return;
+          if (sid === id) el.classList.add('active');
+          else el.classList.remove('active');
+        });
+      }
+
+      function openModal(html) {
+        var bd = document.getElementById('modalBackdrop');
+        var ct = document.getElementById('modalContent');
+        if (!bd || !ct) return;
+        ct.innerHTML = html;
+        bd.classList.add('open');
+      }
+
+      function closeModal() {
+        var bd = document.getElementById('modalBackdrop');
+        if (bd) bd.classList.remove('open');
+        ivState.charId = null;
+        ivState.giftOpen = false;
+        ivState.activeScenario = null;
+      }
+
+      function clampAffinity(v) {
+        return Math.max(0, Math.min(100, Math.round(v)));
+      }
+
+      function getTierIndex(aff) {
+        if (aff < 20) return 0;
+        if (aff < 60) return 1;
+        if (aff < 100) return 2;
+        return 3;
+      }
+
+      function isBeastActiveNow(c) {
+        return !!(c && c.beastManifested && !c.purified);
+      }
+
+      function isPretendingStudentNow(c) {
+        if (!S || !c) return false;
+        if (c.isHuman || c.purified || c.beastManifested) return false;
+        return c.isolatedDays > 0;
+      }
+
+      function isAbilityActive(stateObj, id) {
+        var c = stateObj && stateObj.chars && stateObj.chars[id];
+        return !!(c && clampAffinity(c.aff) >= 50);
+      }
+
+      function isEndingDayInfiniteTalkEligible(c) {
+        if (!S || !c) return false;
+        if (S.agaMode) return true;
+        if (S.day !== S.finalDay) return false;
+        var aff = clampAffinity(c.aff);
+        if (c.isHuman && aff >= 100) return true;
+        if (c.purified) return true;
+        if (isBeastActiveNow(c) && !c.wasHuman100AtAwakening && !c.antidoteMentioned && aff >= 100) return true;
+        return false;
+      }
+
+      function getDailyLimits(diff, day) {
+        if (diff === '쉬움') return { talks: 7, searches: 3 };
+        if (diff === '보통') return day === 1 ? { talks: 7, searches: 3 } : { talks: 3, searches: 2 };
+        return { talks: 3, searches: 2 };
+      }
+
+      function applyAgaRuntimeState(stateObj, enabled) {
+        if (!stateObj) return;
+        stateObj.agaMode = !!enabled;
+        if (enabled) {
+          stateObj.day = stateObj.finalDay;
+          stateObj.phase = 'day';
+          stateObj.talksLeft = 999;
+          stateObj.nightTalksLeft = 999;
+          stateObj.selectedSuspectId = null;
+          Object.keys(stateObj.chars || {}).forEach(function (id) {
+            var c = stateObj.chars[id];
+            if (!c) return;
+            c.beastManifested = true;
+            c.beastRevealed = true;
+            c.purified = false;
+            c.beastPanic100 = false;
+            c.giftGivenToday = false;
+            c.agaGreeted = false;
+          });
+        }
+      }
+
+      function updateTitleUI() {
+        var fBtn = document.getElementById('genderBtnF');
+        var mBtn = document.getElementById('genderBtnM');
+        if (fBtn) fBtn.classList.toggle('selected', setupState.gender === 'F');
+        if (mBtn) mBtn.classList.toggle('selected', setupState.gender === 'M');
+
+        var dEasy = document.getElementById('diffBtnEasy');
+        var dNorm = document.getElementById('diffBtnNormal');
+        var dHard = document.getElementById('diffBtnHard');
+        if (dEasy) dEasy.classList.toggle('selected', setupState.diff === '쉬움');
+        if (dNorm) dNorm.classList.toggle('selected', setupState.diff === '보통');
+        if (dHard) dHard.classList.toggle('selected', setupState.diff === '어려움');
+
+        var desc = document.getElementById('diffDescBox');
+        if (desc) {
+          if (setupState.diff === '쉬움') {
+            desc.textContent = '매일차 대화 7회·조사 3회 / 매일 장소·영혼 색상·공격 방식 전체 단서 제공';
+          } else if (setupState.diff === '보통') {
+            desc.textContent = '1일차 대화 7회·조사 3회(전체 단서) / 2일차~ 대화 3회·조사 2회(장소 제외 단서 1종)';
+          } else {
+            desc.textContent = '매일차 대화 3회·조사 2회 / 매일 장소 제외 영혼 색상·공격 방식 중 1종만 제공';
+          }
+        }
+
+        var bonusBtn = document.getElementById('titleBonusBtn');
+        if (bonusBtn) {
+          bonusBtn.style.display = meta.unlockedEndings.length > 0 ? 'inline-flex' : 'none';
+        }
+
+        var badges = document.getElementById('activeCodeBadges');
+        if (badges) {
+          var items = [];
+          if (meta.agaUnlocked) {
+            items.push('<button type="button" class="pill-btn btn-sm ' + (setupState.codes.aga ? 'selected' : '') + '" onclick="window.toggleAgaOnTitle()">AGA 모드: ' + (setupState.codes.aga ? 'ON (7일차 · ∞)' : 'OFF') + '</button>');
+          }
+          if (setupState.codes.geonwoo) items.push('<span class="tag-badge tag-cured">건우 합류 ON</span>');
+          if (setupState.codes.truth) items.push('<span class="tag-badge tag-caution">진실 투시 ON</span>');
+          if (setupState.codes.antidote) items.push('<span class="tag-badge tag-isolated">초기 해독제 ON</span>');
+          badges.innerHTML = items.join('');
+        }
+      }
+
+      function setGender(g) {
+        setupState.gender = g === 'M' ? 'M' : 'F';
+        updateTitleUI();
+      }
+
+      function setDiff(d) {
+        setupState.diff = d;
+        updateTitleUI();
+      }
+
+      function applySecretCode() {
+        var inp = document.getElementById('secretCodeInput');
+        if (!inp) return;
+        var val = inp.value.trim();
+        if (!val) { toast('암호를 입력해 주세요.'); return; }
+        var upper = val.toUpperCase();
+        if (upper === 'AGA') {
+          meta.agaUnlocked = true;
+          setupState.codes.aga = !setupState.codes.aga;
+          saveMeta();
+          toast(setupState.codes.aga ? 'AGA 모드 활성화 (7일차 · 대화 ∞ · 선물 ∞)' : 'AGA 모드 비활성화');
+        } else if (val === '0829') {
+          setupState.codes.truth = !setupState.codes.truth;
+          setupState.codes.antidote = !setupState.codes.antidote;
+          toast(setupState.codes.truth ? '특수 암호 [0829]: 진실 투시 + 초기 해독제 활성화!' : '특수 암호 [0829] 해제');
+        } else if (val === '건우') {
+          meta.geonwooUnlocked = true;
+          setupState.codes.geonwoo = !setupState.codes.geonwoo;
+          saveMeta();
+          toast(setupState.codes.geonwoo ? '조력자 건우가 명부에 합류합니다!' : '건우 합류 해제');
+        } else if (val === '진실') {
+          setupState.codes.truth = !setupState.codes.truth;
+          toast(setupState.codes.truth ? '진실 투시 활성화!' : '진실 투시 해제');
+        } else if (val === '해독') {
+          setupState.codes.antidote = !setupState.codes.antidote;
+          toast(setupState.codes.antidote ? '초기 해독제 지참 활성화!' : '초기 해독제 해제');
+        } else {
+          toast('유효하지 않은 암호입니다.');
+        }
+        inp.value = '';
+        updateTitleUI();
+      }
+
+      function toggleAgaOnTitle() {
+        if (!meta.agaUnlocked) return;
+        setupState.codes.aga = !setupState.codes.aga;
+        updateTitleUI();
+        toast(setupState.codes.aga ? 'AGA 모드 ON (7일차 · 대화 ∞ · 선물 ∞)' : 'AGA 모드 OFF');
+      }
+
+      function toggleAgaInGame() {
+        if (!meta.agaUnlocked || !S) return;
+        var nextVal = !S.agaMode;
+        setupState.codes.aga = nextVal;
+        applyAgaRuntimeState(S, nextVal);
+        ivState.activeScenario = null;
+        ivState.lastReply = '';
+        renderGame();
+        toast(nextVal ? 'AGA 모드 ON (7일차 · 대화 ∞ · 선물 ∞)' : 'AGA 모드 OFF');
+      }
+
+      function shuffleArray(arr) {
+        var copy = arr.slice();
+        for (var i = copy.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = copy[i]; copy[i] = copy[j]; copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function startNewGame() {
+        var nameInp = document.getElementById('agentNameInput');
+        var agentName = (nameInp && nameInp.value.trim()) ? nameInp.value.trim() : '엘리즈';
+        var ids = BASE_IDS.slice();
+        if (setupState.codes.geonwoo) ids.push('geonwoo');
+
+        var shuffledBase = shuffleArray(BASE_IDS);
+        var humanId = shuffledBase[0];
+        var beastQueue = shuffledBase.slice(1);
+
+        var dailyHintTypes = {};
+        for (var d = 1; d <= 6; d++) {
+          dailyHintTypes[d] = Math.random() < 0.5 ? 'soul' : 'attack';
+        }
+
+        var chars = {};
+        ids.forEach(function (id) {
+          var isHuman = id === humanId || id === 'geonwoo';
+          var schedDay = isHuman ? null : (beastQueue.indexOf(id) + 1);
+          chars[id] = {
+            id: id, isHuman: isHuman, scheduledDay: schedDay,
+            aff: 10, caution: false, agaGreeted: false,
+            talksToday: 0, giftGivenToday: false,
+            isolatedDays: 0, lastIsolatedDay: null,
+            beastManifested: false, beastRevealed: false,
+            beastPanic100: false, wasHuman100AtAwakening: false,
+            antidoteMentioned: false, purified: false, obsLogs: [],
+            usedScenarios: {}
+          };
+        });
+
+        var lim = getDailyLimits(setupState.diff, 1);
+        S = {
+          agentName: agentName, gender: setupState.gender, diff: setupState.diff,
+          day: 1, finalDay: 7, phase: 'day',
+          talksLeft: lim.talks, searchesLeft: lim.searches, nightTalksLeft: 2,
+          ids: ids, humanId: humanId, beastQueue: beastQueue,
+          dailyHintTypes: dailyHintTypes, chars: chars,
+          items: ['치즈케이크', '얼그레이 티백', '딸기 우유'],
+          researchDocs: 0, researchSamples: 0,
+          antidotes: setupState.codes.antidote ? 1 : 0,
+          searchedToday: {}, selectedSuspectId: null,
+          truthMode: !!setupState.codes.truth, agaMode: false,
+          morningNote: '1일차 아침입니다. 학생들과 대화하고 교내를 조사해 오늘 밤 깨어날 비스트를 추리하십시오.'
+        };
+
+        if (setupState.codes.aga) applyAgaRuntimeState(S, true);
+
+        currentTab = 'roster';
+        closeModal();
+        showScreen('game-screen');
+        renderGame();
+        toast(S.agaMode ? 'AGA 모드 개시! (7일차 · 대화 ∞ · 선물 ∞)' : '1일차 낮 조사를 시작합니다.');
+      }
+
+      function goToTitle() {
+        closeModal();
+        showScreen('title-screen');
+        updateTitleUI();
+      }
+
+      function setTab(tab) {
+        currentTab = tab;
+        renderGame();
+      }
+
+      function toggleCaution(id, ev) {
+        if (ev && ev.stopPropagation) ev.stopPropagation();
+        if (!S || !S.chars[id]) return;
+        S.chars[id].caution = !S.chars[id].caution;
+        renderGame();
+        if (ivState.charId === id) renderInterviewModal();
+      }
+
+      function awakenBeast(id, reasonText) {
+        var c = S.chars[id];
+        var d = CHAR_DB[id];
+        if (!c || !d || c.isHuman || c.purified || c.beastManifested) return;
+        var prevAff = clampAffinity(c.aff);
+        c.beastManifested = true;
+        c.beastRevealed = true;
+        if (prevAff >= 100) {
+          c.wasHuman100AtAwakening = true;
+          c.beastPanic100 = true;
+          c.aff = 100;
+          c.obsLogs.unshift('[' + S.day + '일차 발현] 인간 호감도 100% 상태에서 [' + d.beast + '] 발현 → 즉시 패닉 억제 잠금');
+        } else {
+          c.wasHuman100AtAwakening = false;
+          c.aff = Math.max(0, prevAff - 20);
+          c.obsLogs.unshift('[' + S.day + '일차 발현] [' + d.beast + '] 본능 개방 (호감도 ' + prevAff + '% → ' + c.aff + '%)');
+        }
+        if (reasonText) c.obsLogs.unshift(reasonText);
+      }
+
+      function advanceToEvening() {
+        if (!S || S.agaMode || S.day >= S.finalDay) return;
+        S.phase = 'evening';
+        S.selectedSuspectId = null;
+        currentTab = 'evening';
+        renderGame();
+        toast(S.day + '일차 저녁 시간입니다. 격리할 대상을 지목하거나 건너뛸 수 있습니다.');
+      }
+
+      function confirmEveningIsolation(skipFlag) {
+        if (!S || S.phase !== 'evening') return;
+        var targetId = skipFlag ? null : S.selectedSuspectId;
+        var notes = [];
+
+        if (targetId && S.chars[targetId]) {
+          var tc = S.chars[targetId];
+          var td = CHAR_DB[targetId];
+          tc.isolatedDays += 1;
+          tc.lastIsolatedDay = S.day;
+          tc.obsLogs.unshift('[' + S.day + '일차 저녁 격리] 선생님의 지목으로 격리실 수용.');
+          notes.push(td.name + ' 학생을 격리실에 수용했습니다.');
+
+          if (!tc.isHuman && !tc.beastManifested && S.day === S.finalDay - 1) {
+            awakenBeast(targetId, '[' + S.day + '일차 심야] 최종일 직전 격리 직후 비스트 본능 즉시 발현');
+            notes.push('최종일 직전 격리된 ' + td.name + '이(가) 오늘 밤 즉시 [' + td.beast + ']의 본색을 드러냈습니다!');
+          }
+        } else {
+          notes.push('오늘 저녁은 아무도 격리하지 않고 넘어갔습니다.');
+        }
+
+        var todayTargetId = S.beastQueue[S.day - 1];
+        if (todayTargetId && S.chars[todayTargetId]) {
+          var sc = S.chars[todayTargetId];
+          var sd = CHAR_DB[todayTargetId];
+          if (!sc.beastManifested && !sc.purified) {
+            if (sc.isolatedDays > 0) {
+              notes.push('격리된 ' + sd.name + '은(는) 조용히 숨을 죽이며 컨디션 난조를 호소하고 있습니다.');
+            } else {
+              awakenBeast(todayTargetId, '[' + S.day + '일차 밤] 교내에서 [' + sd.beast + '] 본능 발현');
+              notes.push('어둠 속에서 ' + sd.name + '이(가) [' + sd.beast + ']의 본능을 드러냈습니다!');
+            }
+          }
+        }
+
+        S.ids.forEach(function (id) {
+          var c = S.chars[id];
+          var d = CHAR_DB[id];
+          if (!c.isHuman && !c.beastManifested && !c.purified && c.lastIsolatedDay !== null && c.lastIsolatedDay < S.day) {
+            awakenBeast(id, '[' + S.day + '일차 밤] 격리 다음 날 밤 비스트 [' + d.beast + '] 본능 발현');
+            notes.push('격리실에 있던 ' + d.name + '이(가) 드디어 [' + d.beast + ']의 진짜 정체를 드러냈습니다!');
+          }
+        });
+
+        S.morningNote = notes.join(' ');
+
+        if (S.day === 1) {
+          startNextDay();
+          toast('1일차 밤 면담 대상이 없어 2일차 낮으로 넘어갑니다.');
+        } else {
+          S.phase = 'night';
+          S.nightTalksLeft = 2;
+          currentTab = 'roster';
+          renderGame();
+          toast(S.day + '일차 밤 시간입니다. 본성을 드러낸 비스트와 면담할 수 있습니다.');
+        }
+      }
+
+      function startNextDay() {
+        if (!S) return;
+        S.day += 1;
+        S.phase = 'day';
+        S.searchedToday = {};
+        S.selectedSuspectId = null;
+
+        S.ids.forEach(function (id) {
+          var c = S.chars[id];
+          c.talksToday = 0;
+          c.giftGivenToday = false;
+        });
+
+        if (S.day >= S.finalDay) {
+          S.day = S.finalDay;
+          S.talksLeft = 3;
+          S.searchesLeft = 0;
+          currentTab = 'roster';
+          renderGame();
+          toast('최종일(7일차) 아침입니다! 함께 탈출할 동반자를 선택하거나 무한 대화 조건 달성자와 대화할 수 있습니다.');
+        } else {
+          var lim = getDailyLimits(S.diff, S.day);
+          S.talksLeft = lim.talks;
+          S.searchesLeft = lim.searches;
+          currentTab = 'roster';
+          renderGame();
+          toast(S.day + '일차 낮이 밝았습니다.');
+        }
+      }
+
+      function manualSkipPhase() {
+        if (!S || S.agaMode) return;
+        if (S.phase === 'day' && S.day < S.finalDay) advanceToEvening();
+        else if (S.phase === 'night') startNextDay();
+      }
+
+      function getDailyHintHTML() {
+        if (!S) return '';
+        if (S.agaMode) {
+          return '<div class="box-cream-sub" style="border-color:var(--crimson); background:#fff3f0; font-size:12px;">' +
+            '<b style="color:var(--crimson);">[AGA 모드 활성화 · 7일차]</b> 전원 애정결핍 아기 비스트 상태이며 대화 횟수와 선물이 무제한(∞)으로 개방되었습니다.' +
+          '</div>';
+        }
+        if (S.day >= S.finalDay) {
+          return '<div class="box-cream-sub" style="border-color:var(--crimson); background:#f9ece9; font-size:12px;">' +
+            '<b style="color:var(--crimson);">[7일차 최종 탈출일]</b> 조건 달성자(인간 100%, 해독 복귀자, 해독제 미언급 100% 비스트)는 대화 횟수 차감 없이 무제한 대화할 수 있습니다.' +
+          '</div>';
+        }
+        var targetId = S.beastQueue[S.day - 1];
+        var d = CHAR_DB[targetId];
+        if (!d) return '';
+
+        var hintType = S.dailyHintTypes[S.day] || 'soul';
+        var detail = '';
+        if (S.diff === '쉬움' || (S.diff === '보통' && S.day === 1)) {
+          detail = '주 상주 장소: <b>' + d.loc + '</b> · 영혼 색상: <b>' + d.soulColor + '</b> · 공격 방식: <b>' + d.attackType + '</b>';
+        } else {
+          detail = hintType === 'soul'
+            ? '영혼 색상 단서: <b>' + d.soulColor + '</b> (장소 비공개)'
+            : '공격 방식 단서: <b>' + d.attackType + '</b> (장소 비공개)';
+        }
+
+        return '<div class="box-cream-sub" style="border-color:#b88a44; background:#fdf7ea; font-size:12px; line-height:1.45;">' +
+          '<b style="color:var(--crimson);">[' + S.day + '일차 낮 비스트 전조 단서 · ' + S.diff + ']</b><br />' + detail +
+        '</div>';
+      }
+
+      function renderTopBar() {
+        var bar = document.getElementById('topStatusBar');
+        if (!bar || !S) return;
+        var phaseLabel = S.agaMode ? '[7일차 · AGA]' : (S.day === S.finalDay ? '[7일차 · 최종일]' : ('[' + S.day + '일차 · ' + (S.phase === 'day' ? '낮' : S.phase === 'evening' ? '저녁' : '밤') + ']'));
+        var phaseClass = S.phase === 'day' ? 'phase-day' : (S.phase === 'evening' ? 'phase-evening' : 'phase-night');
+
+        var talkText = S.agaMode ? '∞' : (S.phase === 'night' ? (S.nightTalksLeft + '회') : (S.talksLeft + '회'));
+        var searchText = S.agaMode ? '-' : (S.searchesLeft + '회');
+
+        var skipBtnHtml = '';
+        if (!S.agaMode) {
+          if (S.phase === 'day' && S.day < S.finalDay) {
+            skipBtnHtml = '<button type="button" class="util-btn accent" onclick="window.manualSkipPhase()">다음 시간으로 ⏭</button>';
+          } else if (S.phase === 'night') {
+            skipBtnHtml = '<button type="button" class="util-btn accent" onclick="window.manualSkipPhase()">다음 날로 ⏭</button>';
+          }
+        }
+
+        var agaToggleHtml = meta.agaUnlocked
+          ? '<button type="button" class="util-btn ' + (S.agaMode ? 'accent' : '') + '" onclick="window.toggleAgaInGame()">AGA:' + (S.agaMode ? 'ON' : 'OFF') + '</button>'
+          : '';
+
+        bar.innerHTML =
+          '<div class="topbar-row">' +
+            '<div style="display:flex; align-items:center; gap:5px; flex-wrap:wrap;">' +
+              '<span class="phase-badge ' + phaseClass + '">' + phaseLabel + '</span>' +
+              '<span class="hud-pill">' + S.agentName + ' · ' + S.diff + '</span>' +
+              '<span class="hud-pill">대화 ' + talkText + ' · 조사 ' + searchText + '</span>' +
+            '</div>' +
+            '<div style="display:flex; align-items:center; gap:4px; flex-wrap:wrap;">' +
+              agaToggleHtml +
+              skipBtnHtml +
+              '<button type="button" class="util-btn" onclick="window.openSaveLoadModal(true)">저장</button>' +
+              '<button type="button" class="util-btn" onclick="window.openRulesModal()">규칙</button>' +
+              '<button type="button" class="util-btn" onclick="window.goToTitle()">표지</button>' +
+            '</div>' +
+          '</div>';
+      }
+
+      function renderRosterTab() {
+        var html = getDailyHintHTML();
+        html += '<div class="box-cream-sub" style="font-size:12px; color:#5a4636; line-height:1.45;">' +
+          '<b>[교내 상황 보고]</b> ' + S.morningNote +
+        '</div>';
+
+        S.ids.forEach(function (id) {
+          var d = CHAR_DB[id];
+          var c = S.chars[id];
+          var aff = clampAffinity(c.aff);
+          var tags = '';
+          if (c.caution) tags += '<span class="tag-badge tag-caution">주의 필요</span>';
+          if (c.isolatedDays > 0 && !isBeastActiveNow(c)) tags += '<span class="tag-badge tag-isolated">격리중</span>';
+          if (S.agaMode) {
+            tags += '<span class="tag-badge tag-beast">아기 비스트 · ' + d.beast + '</span>';
+          } else if (isBeastActiveNow(c)) {
+            tags += '<span class="tag-badge tag-beast">비스트 · ' + d.beast + '</span>';
+            if (c.beastPanic100) tags += '<span class="tag-badge tag-panic">패닉 억제</span>';
+          } else if (c.purified) {
+            tags += '<span class="tag-badge tag-cured">해독 완료</span>';
+          }
+          if (S.truthMode && !S.agaMode) {
+            tags += '<span class="tag-badge ' + (c.isHuman ? 'tag-cured' : 'tag-beast') + '">' + (c.isHuman ? '진실: 인간' : ('진실: ' + d.beast)) + '</span>';
+          }
+          if (isEndingDayInfiniteTalkEligible(c) && !S.agaMode) {
+            tags += '<span class="tag-badge tag-cured">대화 ∞</span>';
+          }
+
+          html +=
+            '<div class="student-card" onclick="window.openInterview(\'' + id + '\')">' +
+              '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+                '<div>' +
+                  '<div style="font-size:15px; font-weight:700;">' + d.name + ' <span style="font-size:11.5px; color:#685444;">(' + d.grade + ' · ' + d.club + ' · ' + d.loc + ')</span>' + tags + '</div>' +
+                  '<div style="font-size:11.5px; color:#685444; margin-top:3px;">특수 능력: ' + d.abilityTitle + ' ' + (isAbilityActive(S, id) ? '<b style="color:var(--emerald);">[발동]</b>' : '<span>(50% 개방)</span>') + '</div>' +
+                '</div>' +
+                '<div style="text-align:right; flex-shrink:0;">' +
+                  '<div style="font-size:13px; font-weight:700; color:var(--crimson);">' + aff + '%</div>' +
+                  '<button type="button" class="btn btn-cream btn-sm" style="margin-top:4px; padding:3px 7px; font-size:10.5px;" onclick="window.toggleCaution(\'' + id + '\', event)">' + (c.caution ? '주의 해제' : '주의 표시') + '</button>' +
+                '</div>' +
+              '</div>' +
+              '<div class="aff-bar-bg"><div class="aff-bar-fill" style="width:' + aff + '%;"></div></div>' +
+            '</div>';
+        });
+        return html;
+      }
+
+      function renderSearchTab() {
+        var html = getDailyHintHTML();
+        if (S.agaMode) {
+          return html + '<div class="box-cream-sub" style="text-align:center; padding:18px;">AGA 모드에서는 교내 조사가 필요하지 않습니다. 학생 명부에서 전원 무제한 대화와 선물을 즐겨주세요!</div>';
+        }
+        if (S.phase !== 'day' || S.day >= S.finalDay) {
+          return html + '<div class="box-cream-sub" style="text-align:center; padding:18px;">현재 시간대에는 교내 구역 조사를 진행할 수 없습니다. (1~6일차 낮에만 가능)</div>';
+        }
+
+        html += '<div class="box-cream-sub" style="font-size:12px;">남은 구역 조사 횟수: <b style="color:var(--crimson);">' + S.searchesLeft + '회</b> · 소지 선물: <b>' + (S.items.length ? S.items.join(', ') : '없음') + '</b></div>';
+
+        SEARCH_LOCATIONS.forEach(function (loc) {
+          var done = !!S.searchedToday[loc.id];
+          html +=
+            '<div class="student-card" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">' +
+              '<div>' +
+                '<div style="font-size:14px; font-weight:700;">' + loc.name + '</div>' +
+                '<div style="font-size:11.5px; color:#685444; margin-top:2px;">' + loc.desc + '</div>' +
+              '</div>' +
+              '<button type="button" class="btn ' + (done ? 'btn-cream' : 'btn-primary') + ' btn-sm" ' + ((done || S.searchesLeft <= 0) ? 'disabled style="opacity:0.55;"' : '') + ' onclick="window.searchLocation(\'' + loc.id + '\')">' + (done ? '조사 완료' : '조사하기') + '</button>' +
+            '</div>';
+        });
+        return html;
+      }
+
+      function searchLocation(locId) {
+        if (!S || S.phase !== 'day' || S.day >= S.finalDay) return;
+        if (S.searchesLeft <= 0) { toast('오늘의 조사 횟수를 모두 사용했습니다.'); return; }
+        if (S.searchedToday[locId]) { toast('오늘 이미 조사한 구역입니다.'); return; }
+
+        var locObj = SEARCH_LOCATIONS.find(function (x) { return x.id === locId; });
+        S.searchedToday[locId] = true;
+        S.searchesLeft -= 1;
+
+        var roll = Math.random();
+        var msg = '';
+        if (S.day <= 3 && roll < 0.45) {
+          if (Math.random() < 0.5) {
+            S.researchDocs += 1;
+            msg = '[' + locObj.name + '] 숨겨진 고문서 속에서 해독제 연구 자료(+1)를 확보했습니다!';
+          } else {
+            S.researchSamples += 1;
+            msg = '[' + locObj.name + '] 잔류 영혼 흔적에서 비스트 샘플(+1)을 채취했습니다!';
+          }
+        } else if (roll < 0.82) {
+          var gift = GIFT_POOL[Math.floor(Math.random() * GIFT_POOL.length)];
+          S.items.push(gift);
+          msg = '[' + locObj.name + '] 보관함에서 [' + gift + ']을(를) 발견했습니다!';
+        } else {
+          var targetId = S.beastQueue[S.day - 1];
+          var td = CHAR_DB[targetId];
+          msg = '[' + locObj.name + '] 바닥에 "' + td.soulColor + '"의 희미한 잔영이 스쳐 지나갔습니다.';
+        }
+
+        S.morningNote = msg;
+        renderGame();
+        toast(msg);
+      }
+
+      function renderLabTab() {
+        var canResearch = !S.agaMode && S.phase === 'day' && S.day >= 1 && S.day <= 3;
+        var canCraft = !S.agaMode && S.phase === 'day' && S.day >= 4 && S.day <= 6;
+
+        var html =
+          '<div class="box-cream-sub">' +
+            '<div style="font-size:14px; font-weight:700; color:var(--crimson); margin-bottom:6px;">[추리 수첩 및 특수 해독제 연구]</div>' +
+            '<div style="font-size:12px; line-height:1.5; color:#5a4636;">' +
+              '• <b>1~3일차 낮</b>: 구역 조사 및 연구로 <b>연구 자료</b>와 <b>비스트 샘플</b>을 수집합니다.<br />' +
+              '• <b>4~6일차 낮</b>: 자료 2개 + 샘플 2개를 소모해 <b>특수 해독제 1병</b>을 조제합니다.<br />' +
+              '• 조제한 해독제는 본성을 드러낸 비스트의 개인 면담창에서 투여할 수 있습니다.' +
+            '</div>' +
+          '</div>' +
+          '<div class="box-cream-sub" style="display:grid; grid-template-columns:repeat(3, 1fr); gap:6px; text-align:center;">' +
+            '<div><div style="font-size:11px; color:#685444;">연구 자료</div><div style="font-size:16px; font-weight:700;">' + S.researchDocs + '개</div></div>' +
+            '<div><div style="font-size:11px; color:#685444;">비스트 샘플</div><div style="font-size:16px; font-weight:700;">' + S.researchSamples + '개</div></div>' +
+            '<div><div style="font-size:11px; color:#685444;">보유 해독제</div><div style="font-size:16px; font-weight:700; color:var(--emerald);">' + S.antidotes + '병</div></div>' +
+          '</div>';
+
+        if (canResearch) {
+          html += '<button type="button" class="btn btn-primary" style="width:100%; margin-bottom:8px;" onclick="window.conductResearch()">해독제 기초 연구 진행 (대화력 -1)</button>';
+        } else if (canCraft) {
+          html += '<button type="button" class="btn btn-emerald" style="width:100%; margin-bottom:8px;" onclick="window.craftAntidote()">특수 해독제 1병 조제 (자료 2 + 샘플 2)</button>';
+        } else {
+          html += '<div class="box-cream-sub" style="font-size:12px; text-align:center; color:#685444;">현재 시점에서는 연구/조제를 실행할 수 없습니다. (1~3일차 연구 · 4~6일차 조제)</div>';
+        }
+
+        if (isAbilityActive(S, 'geonwoo')) {
+          html += '<div class="box-cream-sub" style="font-size:12px; color:var(--emerald);"><b>[건우 조력 발동]</b> 보건위원회 지원으로 연구 및 조제 효율이 상승합니다.</div>';
+        }
+        return html;
+      }
+
+      function conductResearch() {
+        if (!S || S.phase !== 'day' || S.day > 3) return;
+        if (S.talksLeft <= 0) { toast('남은 대화 횟수가 부족합니다.'); return; }
+        S.talksLeft -= 1;
+        var bonus = isAbilityActive(S, 'geonwoo') ? 1 : 0;
+        if (Math.random() < 0.5) {
+          S.researchDocs += 1 + bonus;
+          toast('해독제 연구 자료를 확보했습니다! (현재 ' + S.researchDocs + '개)');
+        } else {
+          S.researchSamples += 1 + bonus;
+          toast('비스트 영혼 샘플을 분석했습니다! (현재 ' + S.researchSamples + '개)');
+        }
+        if (S.talksLeft <= 0) {
+          advanceToEvening();
+        } else {
+          renderGame();
+        }
+      }
+
+      function craftAntidote() {
+        if (!S || S.phase !== 'day' || S.day < 4 || S.day > 6) return;
+        if (S.researchDocs < 2 || S.researchSamples < 2) {
+          toast('재료가 부족합니다. (연구 자료 2개 + 샘플 2개 필요)');
+          return;
+        }
+        S.researchDocs -= 2;
+        S.researchSamples -= 2;
+        S.antidotes += 1;
+        renderGame();
+        toast('특수 해독제 1병 조제에 성공했습니다!');
+      }
+
+      function renderEveningTab() {
+        if (S.agaMode || S.day >= S.finalDay) {
+          var titleTxt = S.agaMode ? '[AGA 모드 · 최종 동반자 선택]' : '[7일차 최종일 · 함께 탈출할 동반자 지목]';
+          var subTxt = S.agaMode
+            ? '7일차 AGA 모드에서는 언제든 원하는 학생을 선택해 엔딩을 확인할 수 있습니다.'
+            : '7일차에는 격리 대신 교문 밖으로 함께 탈출할 단 한 명의 동반자를 선택합니다.';
+
+          var html = '<div class="box-cream-sub"><b style="color:var(--crimson);">' + titleTxt + '</b><div style="font-size:12px; margin-top:4px; line-height:1.45;">' + subTxt + '</div></div>';
+          S.ids.forEach(function (id) {
+            var d = CHAR_DB[id];
+            var c = S.chars[id];
+            var aff = clampAffinity(c.aff);
+            var sel = S.selectedSuspectId === id;
+            html +=
+              '<div class="student-card" style="' + (sel ? 'border-color:var(--crimson); background:#fff5f2;' : '') + '" onclick="window.selectSuspect(\'' + id + '\')">' +
+                '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                  '<div><b>' + d.name + '</b> <span style="font-size:11.5px; color:#685444;">(호감도 ' + aff + '%)</span></div>' +
+                  '<span class="pill-btn btn-sm ' + (sel ? 'selected' : '') + '">' + (sel ? '선택됨' : '동반자 선택') + '</span>' +
+                '</div>' +
+                (sel ? '<div style="margin-top:8px; padding:8px 10px; background:#fffdf9; border:1px solid #cbb89d; border-radius:9px; font-size:12.5px; line-height:1.5;">' + getNominationReaction(id, c) + '</div>' : '') +
+              '</div>';
+          });
+          html += '<button type="button" class="btn btn-primary" style="width:100%; padding:12px;" onclick="window.triggerFinalEscape()">선택한 동반자와 교문 탈출 개시</button>';
+          return html;
+        }
+
+        if (S.phase !== 'evening') {
+          return '<div class="box-cream-sub" style="text-align:center; padding:18px; line-height:1.55;">' +
+            '현재는 <b>' + S.day + '일차 ' + (S.phase === 'day' ? '낮' : '밤') + '</b> 시간대입니다.<br />저녁 비스트 용의자 지목 및 격리는 저녁 시간대에 진행됩니다.' +
+          '</div>';
+        }
+
+        var evHtml = '<div class="box-cream-sub"><b style="color:var(--crimson);">[' + S.day + '일차 저녁 · 비스트 용의자 지목 및 격리]</b><div style="font-size:12px; margin-top:4px; line-height:1.45;">학생을 터치하면 즉시 반응을 확인할 수 있습니다. 격리할 대상을 확정하거나 건너뛰십시오.</div></div>';
+
+        S.ids.forEach(function (id) {
+          var d = CHAR_DB[id];
+          var c = S.chars[id];
+          var aff = clampAffinity(c.aff);
+          var sel = S.selectedSuspectId === id;
+          evHtml +=
+            '<div class="student-card" style="' + (sel ? 'border-color:var(--crimson); background:#fff5f2;' : '') + '" onclick="window.selectSuspect(\'' + id + '\')">' +
+              '<div style="display:flex; justify-content:space-between; align-items:center;">' +
+                '<div><b>' + d.name + '</b> <span style="font-size:11.5px; color:#685444;">(호감도 ' + aff + '%' + (isBeastActiveNow(c) ? ' · 비스트' : (c.isolatedDays > 0 ? ' · 기격리' : '')) + ')</span></div>' +
+                '<span class="pill-btn btn-sm ' + (sel ? 'selected' : '') + '">' + (sel ? '지목됨' : '지목하기') + '</span>' +
+              '</div>' +
+              (sel ? '<div style="margin-top:8px; padding:8px 10px; background:#fffdf9; border:1px solid #cbb89d; border-radius:9px; font-size:12.5px; line-height:1.5;">' + getNominationReaction(id, c) + '</div>' : '') +
+            '</div>';
+        });
+
+        evHtml +=
+          '<div style="display:flex; gap:8px; margin-top:8px;">' +
+            '<button type="button" class="btn btn-primary" style="flex:1;" onclick="window.confirmEveningIsolation(false)">지목 대상 격리 확정</button>' +
+            '<button type="button" class="btn btn-cream" style="flex:1;" onclick="window.confirmEveningIsolation(true)">격리 건너뛰기</button>' +
+          '</div>';
+        return evHtml;
+      }
+
+      function selectSuspect(id) {
+        if (!S) return;
+        S.selectedSuspectId = (S.selectedSuspectId === id) ? null : id;
+        renderGame();
+      }
+
+      function renderGame() {
+        if (!S) return;
+        renderTopBar();
+        ['roster', 'search', 'lab', 'evening'].forEach(function (t) {
+          var btn = document.getElementById('tabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
+          if (btn) btn.classList.toggle('active', currentTab === t);
+        });
+        var body = document.getElementById('binderMainContent');
+        if (!body) return;
+        if (currentTab === 'roster') body.innerHTML = renderRosterTab();
+        else if (currentTab === 'search') body.innerHTML = renderSearchTab();
+        else if (currentTab === 'lab') body.innerHTML = renderLabTab();
+        else body.innerHTML = renderEveningTab();
+      }
+
+      /* Personal Interview Modal with Strict Object Validation */
+      function openInterview(id) {
+        if (!S || !S.chars[id]) return;
+        ivState.charId = id;
+        ivState.subTab = 'talk';
+        ivState.giftOpen = false;
+        ivState.lastReply = '';
+        ivState.activeScenario = null;
+        renderInterviewModal();
+      }
+
+      function setInterviewSubTab(tab) {
+        ivState.subTab = tab;
+        renderInterviewModal();
+      }
+
+      function toggleGiftDrawer() {
+        ivState.giftOpen = !ivState.giftOpen;
+        renderInterviewModal();
+      }
+
+      function pickScenarioFor(id, c) {
+        var pack = ALL_DIALOGUES[id] || ALL_DIALOGUES.sanghyun;
+        if (S.agaMode && !c.agaGreeted && pack.agaFirst && typeof pack.agaFirst.q === 'string') {
+          return { obj: pack.agaFirst, isFirstAga: true };
+        }
+        var aff = clampAffinity(c.aff);
+        var tier = getTierIndex(aff);
+        var list = null;
+        var poolKey = '';
+        if (S.agaMode) {
+          list = pack.aga[tier];
+          poolKey = 'aga_' + tier;
+        } else if (c.purified) {
+          list = pack.cured;
+          poolKey = 'cured';
+        } else if (isBeastActiveNow(c)) {
+          list = pack.beast[tier];
+          poolKey = 'beast_' + tier;
+        } else {
+          list = pack.human[tier];
+          poolKey = 'human_' + tier;
+        }
+        if (!Array.isArray(list) || !list.length) {
+          list = pack.human[0];
+          poolKey = 'human_0';
+        }
+        if (!c.usedScenarios) c.usedScenarios = {};
+        var used = Array.isArray(c.usedScenarios[poolKey]) ? c.usedScenarios[poolKey] : [];
+        var availIndices = [];
+        for (var i = 0; i < list.length; i++) {
+          if (used.indexOf(i) === -1) availIndices.push(i);
+        }
+        if (!availIndices.length) {
+          used = [];
+          for (var j = 0; j < list.length; j++) availIndices.push(j);
+        }
+        var pickedIdx = availIndices[Math.floor(Math.random() * availIndices.length)];
+        used.push(pickedIdx);
+        c.usedScenarios[poolKey] = used;
+
+        var candidate = list[pickedIdx];
+        if (!candidate || typeof candidate !== 'object' || typeof candidate.q !== 'string' || !Array.isArray(candidate.opts) || candidate.opts.length < 2) {
+          candidate = {
+            q: '“오늘 하루도 고생 많으세요, 선생님. 잠깐 이야기 나누실까요?”',
+            opts: [
+              { t: '“그래, 천천히 이야기하자.”', r: '“감사합니다, 선생님!”', d: 8 },
+              { t: '“잠시만 시간 내서 대화하자.”', r: '“네, 선생님!”', d: 5 },
+              { t: '“지금은 바쁘니 나중에 하자.”', r: '“알겠습니다, 선생님.”', d: -2 }
+            ]
+          };
+        }
+        return { obj: candidate, isFirstAga: false };
+      }
+
+      function renderInterviewModal() {
+        var id = ivState.charId;
+        if (!id || !S || !S.chars[id]) return;
+        var c = S.chars[id];
+        var d = CHAR_DB[id];
+        var aff = clampAffinity(c.aff);
+
+        var statusLabel = S.agaMode
+          ? ('아기 비스트 (' + d.beast + ') · 호감도 ' + aff + '%')
+          : (isBeastActiveNow(c) ? ('비스트 발현 (' + d.beast + ') · 호감도 ' + aff + '%') : (c.purified ? ('해독 복귀 · 호감도 ' + aff + '%') : ('학생 · 호감도 ' + aff + '%')));
+
+        var headerHtml =
+          '<div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">' +
+            '<div>' +
+              '<div style="font-size:17px; font-weight:700;">' + d.name + ' <span style="font-size:12px; color:#685444;">(' + d.grade + ' · ' + d.club + ' · ' + d.loc + ')</span></div>' +
+              '<div style="font-size:12px; font-weight:700; color:var(--crimson); margin-top:2px;">' + statusLabel + '</div>' +
+            '</div>' +
+            '<div style="display:flex; gap:5px;">' +
+              '<button type="button" class="btn btn-cream btn-sm" onclick="window.toggleCaution(\'' + id + '\', event)">' + (c.caution ? '주의 해제' : '주의 표시') + '</button>' +
+              '<button type="button" class="btn btn-primary btn-sm" onclick="window.closeModal()">닫기</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="aff-bar-bg"><div class="aff-bar-fill" style="width:' + aff + '%;"></div></div>' +
+          '<div class="iv-tabs">' +
+            '<button type="button" class="iv-tab-btn ' + (ivState.subTab === 'talk' ? 'active' : '') + '" onclick="window.setInterviewSubTab(\'talk\')">면담 및 상호작용</button>' +
+            '<button type="button" class="iv-tab-btn ' + (ivState.subTab === 'log' ? 'active' : '') + '" onclick="window.setInterviewSubTab(\'log\')">개인 관찰 기록부 (' + c.obsLogs.length + ')</button>' +
+          '</div>';
+
+        if (ivState.subTab === 'log') {
+          var logsHtml = c.obsLogs.length
+            ? c.obsLogs.map(function (l) { return '<div class="box-cream-sub" style="font-size:12px; line-height:1.45;">' + l + '</div>'; }).join('')
+            : '<div class="box-cream-sub" style="font-size:12px; color:#685444; text-align:center;">아직 기록된 특이사항이 없습니다.</div>';
+          openModal(headerHtml + logsHtml);
+          return;
+        }
+
+        var canTalk = false;
+        var blockReason = '';
+
+        if (S.agaMode) {
+          canTalk = true;
+        } else if (S.phase === 'evening') {
+          blockReason = '저녁 시간대에는 일반 면담을 진행할 수 없습니다. [04 저녁/격리] 탭에서 지목을 진행해 주십시오.';
+        } else if (S.phase === 'night') {
+          if (!isBeastActiveNow(c)) {
+            blockReason = '밤 시간대에는 비스트 본능을 드러낸 대상과만 면담할 수 있습니다.';
+          } else if (c.beastPanic100) {
+            blockReason = '인간 시절 호감도 100% 상태에서 비스트로 발현해 극심한 패닉 상태입니다. 대화가 불가능합니다.';
+          } else if (c.antidoteMentioned && aff >= 100) {
+            blockReason = '인간 자아가 강해지며 죄책감과 불안감이 극에 달해 해독제를 투여하기 전까지 대화가 불가능합니다.';
+          } else if (S.nightTalksLeft <= 0) {
+            blockReason = '오늘 밤 심야 면담 횟수를 모두 소진했습니다.';
+          } else {
+            canTalk = true;
+          }
+        } else {
+          if (isBeastActiveNow(c)) {
+            if (S.day === S.finalDay && isEndingDayInfiniteTalkEligible(c)) {
+              canTalk = true;
+            } else {
+              blockReason = '비스트 본능을 드러낸 이후 낮 시간대에는 일반 대화가 불가능합니다. (해독제 투여 시 복귀)';
+            }
+          } else if (isPretendingStudentNow(c)) {
+            blockReason = '“죄송해요, 선생님… 오늘 컨디션이 너무 안 좋아서 조금만 혼자 쉬고 싶어요.” (일반 대화 거부)';
+          } else {
+            var infAllowed = isEndingDayInfiniteTalkEligible(c);
+            if (!infAllowed && S.talksLeft <= 0) {
+              blockReason = '오늘의 낮 대화 횟수를 모두 사용했습니다.';
+            } else if (!infAllowed && c.talksToday >= 3) {
+              blockReason = '동일 학생과는 하루 최대 3회까지 대화할 수 있습니다.';
+            } else {
+              canTalk = true;
+            }
+          }
+        }
+
+        var bodyHtml = '';
+        if (ivState.lastReply) {
+          bodyHtml += '<div class="iv-quote-box" style="background:#fdf8ee; border-color:var(--gold); font-size:13px; line-height:1.55;">' + ivState.lastReply + '</div>';
+        }
+
+        if (!canTalk) {
+          bodyHtml += '<div class="iv-warn-box">' + blockReason + '</div>';
+        } else {
+          if (!ivState.activeScenario) {
+            ivState.activeScenario = pickScenarioFor(id, c);
+          }
+          var scObj = ivState.activeScenario.obj;
+          var circleNums = ['①', '②', '③'];
+          bodyHtml += '<div class="iv-quote-box" style="font-size:13.5px; line-height:1.58;">' + scObj.q + '</div>';
+          bodyHtml += '<div style="display:flex; flex-direction:column; gap:6px; margin-bottom:10px;">';
+          scObj.opts.forEach(function (opt, idx) {
+            bodyHtml += '<button type="button" class="iv-choice-btn" onclick="window.chooseDialogue(' + idx + ')">' + (circleNums[idx] || '•') + ' ' + opt.t + '</button>';
+          });
+          bodyHtml += '</div>';
+        }
+
+        var canGift = S.agaMode || (S.phase === 'day' && !isBeastActiveNow(c) && !isPretendingStudentNow(c) && !c.giftGivenToday && S.items.length > 0);
+        var giftBtnLabel = S.agaMode
+          ? '선물 건네기 (무제한 ∞)'
+          : (isBeastActiveNow(c) ? '선물 불가 (비스트)' : (c.giftGivenToday ? '오늘 선물 완료 (1/1)' : '선물 건네기 (' + S.items.length + '개 보유)'));
+
+        bodyHtml += '<div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:6px;">';
+        bodyHtml += '<button type="button" class="btn btn-cream btn-sm" style="flex:1;" ' + (!canGift ? 'disabled style="flex:1; opacity:0.55;"' : '') + ' onclick="window.toggleGiftDrawer()">' + giftBtnLabel + '</button>';
+
+        if (!S.agaMode && isBeastActiveNow(c) && S.phase === 'night' && !c.antidoteMentioned) {
+          bodyHtml += '<button type="button" class="btn btn-cream btn-sm" style="flex:1;" onclick="window.mentionAntidote(\'' + id + '\')">해독제 언급하기</button>';
+        }
+        if (!S.agaMode && isBeastActiveNow(c) && S.antidotes > 0) {
+          bodyHtml += '<button type="button" class="btn btn-emerald btn-sm" style="flex:1;" onclick="window.useAntidoteOn(\'' + id + '\')">해독제 투여 (' + S.antidotes + '병)</button>';
+        }
+        bodyHtml += '</div>';
+
+        if (ivState.giftOpen && canGift) {
+          var giftList = S.agaMode ? GIFT_POOL : S.items;
+          bodyHtml += '<div class="box-cream-sub" style="margin-top:8px;"><div style="font-size:11.5px; font-weight:700; margin-bottom:6px;">전달할 선물을 선택하십시오 (선호 선물 +10% / 일반 +5% · 대화 횟수 무소모)</div><div class="pill-row">';
+          giftList.forEach(function (gName, idx) {
+            bodyHtml += '<button type="button" class="pill-btn btn-sm" onclick="window.giveGift(\'' + id + '\', ' + idx + ')">' + gName + '</button>';
+          });
+          bodyHtml += '</div></div>';
+        }
+
+        openModal(headerHtml + bodyHtml);
+      }
+
+      function chooseDialogue(optIdx) {
+        var id = ivState.charId;
+        if (!id || !S || !S.chars[id] || !ivState.activeScenario) return;
+        var c = S.chars[id];
+        var d = CHAR_DB[id];
+        var scPack = ivState.activeScenario;
+        var chosen = scPack.obj.opts[optIdx] || scPack.obj.opts[0];
+
+        var delta = typeof chosen.d === 'number' ? chosen.d : 5;
+        if (delta > 0 && isAbilityActive(S, 'anshin') && S.phase === 'day') delta += 2;
+
+        c.aff = clampAffinity(c.aff + delta);
+        if (scPack.isFirstAga) c.agaGreeted = true;
+        c.talksToday += 1;
+
+        var tellNotice = '';
+        if (!S.agaMode && S.phase === 'day' && !c.isHuman && !isBeastActiveNow(c) && !c.purified) {
+          if (Math.random() < 0.42) {
+            tellNotice = '<div style="margin-top:6px; padding-top:6px; border-top:1px dashed #cbb89d; color:var(--crimson); font-size:12px;"><b>[이상 징후 포착]</b> ' + d.tellHint + '</div>';
+            c.obsLogs.unshift('[' + S.day + '일차 낮 전조 포착] ' + d.tellHint);
+          }
+        }
+
+        ivState.lastReply = chosen.r + ' <span style="font-size:11.5px; color:' + (delta >= 0 ? 'var(--emerald)' : 'var(--crimson)') + ';">(' + (delta >= 0 ? '+' + delta : delta) + '%)</span>' + tellNotice;
+        ivState.activeScenario = null;
+
+        if (!S.agaMode) {
+          if (S.phase === 'night') {
+            S.nightTalksLeft = Math.max(0, S.nightTalksLeft - 1);
+          } else if (!isEndingDayInfiniteTalkEligible(c)) {
+            S.talksLeft = Math.max(0, S.talksLeft - 1);
+          }
+        }
+
+        renderGame();
+
+        if (!S.agaMode && S.phase === 'day' && S.day < S.finalDay && S.talksLeft <= 0) {
+          closeModal();
+          advanceToEvening();
+          toast('오늘의 낮 대화 횟수를 모두 소진해 저녁 시간으로 전환됩니다.');
+          return;
+        }
+        if (!S.agaMode && S.phase === 'night' && S.nightTalksLeft <= 0) {
+          closeModal();
+          startNextDay();
+          toast('심야 면담 횟수를 모두 소진해 다음 날 낮으로 넘어갑니다.');
+          return;
+        }
+
+        renderInterviewModal();
+      }
+
+      function giveGift(id, itemIdx) {
+        if (!S || !S.chars[id]) return;
+        var c = S.chars[id];
+        var d = CHAR_DB[id];
+        var itemName = S.agaMode ? GIFT_POOL[itemIdx] : S.items[itemIdx];
+        if (!itemName) return;
+
+        if (!S.agaMode) {
+          if (c.giftGivenToday) { toast('오늘 이미 이 학생에게 선물을 주었습니다.'); return; }
+          S.items.splice(itemIdx, 1);
+          c.giftGivenToday = true;
+        }
+
+        var isFav = d.likes.indexOf(itemName) !== -1;
+        var gain = isFav ? 10 : 5;
+        if (isAbilityActive(S, 'sanghyun')) gain += 5;
+        c.aff = clampAffinity(c.aff + gain);
+        c.obsLogs.unshift('[' + S.day + '일차 선물 전달] ' + itemName + ' 전달 (' + (isFav ? '선호 품목' : '일반 품목') + ', +' + gain + '%)');
+
+        ivState.giftOpen = false;
+        ivState.lastReply = isFav
+          ? '“우와, 제가 제일 좋아하는 ' + itemName + '이에요! 정말 감사해요, 선생님!” <span style="color:var(--emerald);">(+' + gain + '%)</span>'
+          : '“고마워요, 선생님! 소중히 잘 먹을게요.” <span style="color:var(--emerald);">(+' + gain + '%)</span>';
+
+        renderGame();
+        renderInterviewModal();
+        toast(d.name + '에게 [' + itemName + '] 전달 완료! (+' + gain + '%)');
+      }
+
+      function mentionAntidote(id) {
+        if (!S || !S.chars[id]) return;
+        var c = S.chars[id];
+        var d = CHAR_DB[id];
+        c.antidoteMentioned = true;
+        c.obsLogs.unshift('[' + S.day + '일차 밤] 해독제 존재를 언급함 (인간 자아 각성 개시)');
+        ivState.lastReply = '“……해독제라고…? ……내가 다시 인간으로 돌아갈 수 있다는 거야, 선생님…?”';
+        renderGame();
+        renderInterviewModal();
+        toast(d.name + '에게 해독제 존재를 알렸습니다.');
+      }
+
+      function useAntidoteOn(id) {
+        if (!S || !S.chars[id] || S.antidotes <= 0) return;
+        var c = S.chars[id];
+        var d = CHAR_DB[id];
+        S.antidotes -= 1;
+        c.purified = true;
+        c.beastManifested = false;
+        c.beastPanic100 = false;
+        c.aff = 100;
+        c.obsLogs.unshift('[' + S.day + '일차 해독 완료] 특수 해독제 투여로 인간 복귀 (호감도 100%)');
+        ivState.lastReply = '“……선생님, 제정신이 돌아왔어요… 끝까지 포기하지 않고 저를 구해주셔서 정말 감사합니다!” <span style="color:var(--emerald);">(인간 복귀 · 100%)</span>';
+        ivState.activeScenario = null;
+        renderGame();
+        renderInterviewModal();
+        toast(d.name + '이(가) 해독제를 투여받고 인간으로 돌아왔습니다!');
+      }
+
+      /* Ending Resolution */
+      function triggerFinalEscape() {
+        if (!S) return;
+        var partnerId = S.selectedSuspectId;
+        if (!partnerId || !S.chars[partnerId]) {
+          toast('함께 탈출할 동반자를 먼저 선택해 주십시오.');
+          return;
+        }
+        var c = S.chars[partnerId];
+        var d = CHAR_DB[partnerId];
+        var aff = clampAffinity(c.aff);
+
+        var endCode = '';
+        var endTitle = '';
+        var endBadge = '';
+        var sceneDialogue = '';
+        var epilogueText = '';
+
+        if (S.agaMode) {
+          endCode = 'AGA_' + partnerId.toUpperCase();
+          endBadge = 'SECRET ENDING · AGA MODE';
+          endTitle = '[극비 애정결핍 아기 비스트 엔딩] ' + d.name + '의 영원한 보호자';
+          sceneDialogue = '“선생님, 저랑 같이 나가주시는 거죠? 다른 데 보지 마시고 영원히 ' + d.name + '만 안아주고 이뻐해 주셔야 해요!”';
+          epilogueText = '교문을 나선 뒤에도 ' + d.name + '은(는) 한순간도 ' + S.agentName + ' 선생님의 옷자락을 놓지 않았습니다. 매일 아침 머리를 쓰다듬어 주고 간식을 챙겨주며 시작되는 두 사람의 달콤하고 소란스러운 일상은 세상 그 무엇보다 평화로운 낙원이 되었습니다.';
+        } else if (c.purified) {
+          endCode = 'PURE_' + partnerId.toUpperCase();
+          endBadge = 'TRUE MIRACLE ENDING';
+          endTitle = '[기적의 해독 생환 엔딩] 빛 속으로 돌아온 ' + d.name;
+          sceneDialogue = '“선생님이 끝까지 포기하지 않으셨기 때문에 제가 다시 인간으로 숨 쉴 수 있게 됐어요. 이제는 제가 선생님 곁을 지킬게요.”';
+          epilogueText = '특수 해독제로 비스트의 저주를 완전히 정화한 ' + d.name + '은(는) ' + S.agentName + ' 선생님과 나란히 새벽빛이 비치는 교문을 걸어 나왔습니다. 토벌국 본부에서도 전례 없는 기적으로 기록된 이 사건 이후, 두 사람은 약속했던 평범하고 찬란한 일상을 함께 걸어갔습니다.';
+        } else if (c.isHuman && aff >= 100) {
+          endCode = 'TRUE_' + partnerId.toUpperCase();
+          endBadge = 'TRUE HUMAN ENDING';
+          endTitle = '[진실한 신뢰의 생환 엔딩] 단 한 명의 인간, ' + d.name;
+          sceneDialogue = '“선생님 손을 잡고 이 문을 나서는 순간만을 기다렸어요. 어둠 속에서도 저를 믿어주셔서 정말 감사합니다, 선생님!”';
+          epilogueText = '일곱 명의 학생 중 단 한 명 남아 있던 진짜 인간 ' + d.name + '은(는) ' + S.agentName + ' 선생님과 완벽한 신뢰를 쌓아 무사히 학교를 탈출했습니다. 구조 헬기가 도착한 맑은 아침 하늘 아래, 두 사람은 학교 안에서 나눴던 약속들을 하나씩 이루어 나갔습니다.';
+        } else if (c.isHuman && aff < 100) {
+          endCode = 'HALF_' + partnerId.toUpperCase();
+          endBadge = 'NORMAL SURVIVAL ENDING';
+          endTitle = '[불완전한 생환 엔딩] 엇갈린 믿음 속의 탈출';
+          sceneDialogue = '“……무사히 나오긴 했지만, 아직도 그 학교의 밤이 꿈에 나올 것 같아요, 선생님.”';
+          epilogueText = '진짜 인간 ' + d.name + '과 함께 교문을 빠져나오는 데에는 성공했지만, 충분히 깊은 신뢰(100%)에 도달하지 못한 탓에 두 사람 사이에는 어딘가 서먹한 여운이 남았습니다.';
+        } else if (isBeastActiveNow(c) && aff >= 100 && !c.antidoteMentioned) {
+          endCode = 'BEAST_' + partnerId.toUpperCase();
+          endBadge = 'DARK DEVOTION ENDING';
+          endTitle = '[비스트 종속 엔딩] ' + d.name + '만의 영원한 반려';
+          sceneDialogue = '“인간 세상으로 돌아갈 필요 없어. 영원히 내 옆에서 나만 바라보고 나만 이뻐해 주면 그걸로 충분하니까.”';
+          epilogueText = '해독제의 존재를 알지 못한 채 ' + S.agentName + ' 선생님에게 온 마음을 바친 ' + d.beast + ' ' + d.name + '은(는) 교문 밖 어둠 속으로 선생님을 이끌었습니다. 세상과 단절된 채 오직 서로만을 바라보는 기묘하고도 애틋한 영원이 시작되었습니다.';
+        } else {
+          endCode = 'BAD_' + partnerId.toUpperCase();
+          endBadge = 'BAD ENDING';
+          endTitle = '[비극의 7일째 밤] 가면 뒤에 숨은 송곳니';
+          sceneDialogue = '“하하… 정말 마지막까지 저를 인간이라고 믿으신 거예요, 선생님? 이제 영원히 여기서 함께하는 겁니다.”';
+          epilogueText = '철문이 굳게 닫히는 소리와 함께 ' + d.name + '의 눈동자가 붉게 번뜩였습니다. 진실을 놓친 대가로 ' + S.agentName + ' 선생님은 끝없는 밤의 학교에 영원히 갇히고 말았습니다.';
+        }
+
+        if (meta.unlockedEndings.indexOf(endCode) === -1) {
+          meta.unlockedEndings.push(endCode);
+          saveMeta();
+        }
+
+        var endEl = document.getElementById('endingContent');
+        if (endEl) {
+          endEl.innerHTML =
+            '<div style="text-align:center; margin-bottom:10px;">' +
+              '<span class="stamp-badge">' + endBadge + '</span>' +
+              '<h2 style="margin:8px 0 4px; font-size:20px; color:#1f140e;">' + endTitle + '</h2>' +
+              '<div style="font-size:12px; color:#685444;">동반자: ' + d.name + ' (' + (c.isHuman ? '진짜 인간' : (c.purified ? '해독 인간' : d.beast)) + ') · 최종 호감도 ' + aff + '%</div>' +
+            '</div>' +
+            '<div class="iv-quote-box" style="font-size:13.5px; line-height:1.6;"><b>[최종 현장 대사]</b><br />' + sceneDialogue + '</div>' +
+            '<div class="box-cream-sub" style="font-size:13px; line-height:1.65;"><b>[후일담 · EPILOGUE]</b><br />' + epilogueText + '</div>' +
+            '<div style="text-align:center; font-size:12px; color:#685444; margin-bottom:10px;">수집된 엔딩: <b>' + meta.unlockedEndings.length + ' / ' + (meta.geonwooUnlocked ? 70 : 58) + '종</b></div>' +
+            '<div style="display:flex; gap:8px; justify-content:center;">' +
+              '<button type="button" class="btn btn-primary" style="flex:1;" onclick="window.goToTitle()">타이틀로 돌아가기</button>' +
+              '<button type="button" class="btn btn-cream" style="flex:1;" onclick="window.openSaveLoadModal(false)">저장 불러오기</button>' +
+            '</div>';
+        }
+        closeModal();
+        showScreen('ending-screen');
+      }
+
+      /* 8 Manual Save/Load Slots */
+      function openSaveLoadModal(canSave) {
+        var slots = loadSlots();
+        var html =
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+            '<b style="font-size:16px;">[수동 저장 및 불러오기 · 8슬롯]</b>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="window.closeModal()">닫기</button>' +
+          '</div>';
+
+        for (var i = 0; i < 8; i++) {
+          var item = slots[i];
+          var info = item
+            ? ('<b>' + item.agentName + '</b> · ' + item.day + '일차 (' + (item.agaMode ? 'AGA' : (item.phase === 'day' ? '낮' : item.phase === 'evening' ? '저녁' : '밤')) + ') · ' + item.diff + '<br /><span style="font-size:11px; color:#685444;">' + item.savedAt + '</span>')
+            : '<span style="color:#8a7766;">비어 있는 기록 슬롯</span>';
+
+          html +=
+            '<div class="box-cream-sub" style="display:flex; justify-content:space-between; align-items:center; gap:8px;">' +
+              '<div style="font-size:12.5px; line-height:1.4;"><b>SLOT 0' + (i + 1) + '</b> · ' + info + '</div>' +
+              '<div style="display:flex; gap:5px; flex-shrink:0;">' +
+                (canSave && S ? '<button type="button" class="btn btn-emerald btn-sm" onclick="window.saveToSlot(' + i + ')">저장</button>' : '') +
+                (item ? '<button type="button" class="btn btn-cream btn-sm" onclick="window.loadFromSlot(' + i + ')">불러오기</button>' : '') +
+              '</div>' +
+            '</div>';
+        }
+        openModal(html);
+      }
+
+      function saveToSlot(idx) {
+        if (!S) return;
+        var slots = loadSlots();
+        var now = new Date();
+        var ts = now.getFullYear() + '-' + String(now.getMonth() + 1).padStart(2, '0') + '-' + String(now.getDate()).padStart(2, '0') + ' ' + String(now.getHours()).padStart(2, '0') + ':' + String(now.getMinutes()).padStart(2, '0');
+        slots[idx] = {
+          agentName: S.agentName, day: S.day, phase: S.phase, diff: S.diff,
+          agaMode: !!S.agaMode, savedAt: ts,
+          state: JSON.parse(JSON.stringify(S))
+        };
+        saveSlots(slots);
+        toast('SLOT 0' + (idx + 1) + '에 현재 진행 상황을 저장했습니다.');
+        openSaveLoadModal(true);
+      }
+
+      function loadFromSlot(idx) {
+        var slots = loadSlots();
+        if (!slots[idx] || !slots[idx].state) return;
+        S = JSON.parse(JSON.stringify(slots[idx].state));
+        currentTab = 'roster';
+        closeModal();
+        showScreen('game-screen');
+        renderGame();
+        toast('SLOT 0' + (idx + 1) + ' 기록을 불러왔습니다.');
+      }
+
+      function openRulesModal() {
+        var html =
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+            '<b style="font-size:16px;">[특수임무 수사 규칙 안내]</b>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="window.closeModal()">닫기</button>' +
+          '</div>' +
+          '<div class="box-cream-sub" style="font-size:12.5px; line-height:1.6;">' +
+            '<b>1. 시간대 진행 순서</b><br />' +
+            '• <b>1일차</b>: 낮 → 저녁(지목/격리) → (1일차 밤 생략) → 2일차 낮<br />' +
+            '• <b>2~6일차</b>: 낮 → 저녁(지목/격리) → 밤(각성 비스트 면담)<br />' +
+            '• <b>7일차(최종일)</b>: 함께 탈출할 동반자 선택 (조건 달성자는 무제한 대화 가능)<br /><br />' +
+            '<b>2. 난이도별 행동력 & 비스트 단서</b><br />' +
+            '• <b>쉬움</b>: 매일 대화 7회 · 조사 3회 / 매일 장소·영혼 색상·공격 방식 전체 제공<br />' +
+            '• <b>보통</b>: 1일차 대화 7회·조사 3회(전체) / 2일차~ 대화 3회·조사 2회(장소 제외 1종)<br />' +
+            '• <b>어려움</b>: 매일 대화 3회 · 조사 2회 / 매일 장소 제외 영혼 색상·공격 방식 중 1종<br /><br />' +
+            '<b>3. 비스트 발현 및 격리 규칙</b><br />' +
+            '• 격리된 비스트는 격리 다음 날 밤(6일차 격리 시 당일 밤) 본색을 드러내며, 한 번 각성한 비스트는 다시 사고를 치지 않고 해독제 투여 전까지 비스트 상태를 유지합니다.<br />' +
+            '• 각성 시 인간 호감도가 100%였다면 즉시 패닉 상태가 되며, 그 외에는 -20%(최소 0%)가 됩니다.' +
+          '</div>';
+        openModal(html);
+      }
+
+      function openBonusModal() {
+        var totalMax = meta.geonwooUnlocked ? 70 : 58;
+        var listHtml = meta.unlockedEndings.length
+          ? meta.unlockedEndings.map(function (code) { return '<span class="tag-badge tag-cured" style="margin:3px;">' + code + '</span>'; }).join('')
+          : '<span style="font-size:12px; color:#685444;">아직 기록된 엔딩이 없습니다.</span>';
+
+        var html =
+          '<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">' +
+            '<b style="font-size:16px;">[특전 및 엔딩 도감]</b>' +
+            '<button type="button" class="btn btn-primary btn-sm" onclick="window.closeModal()">닫기</button>' +
+          '</div>' +
+          '<div class="box-cream-sub" style="font-size:12.5px; line-height:1.55;">' +
+            '<b>수집 달성률: ' + meta.unlockedEndings.length + ' / ' + totalMax + '종</b><br />' +
+            '<div style="margin-top:8px;">' + listHtml + '</div>' +
+          '</div>' +
+          '<div class="box-cream-sub" style="font-size:12px; line-height:1.5; color:#5a4636;">' +
+            '• <b>해금된 비밀 코드</b>: <code>0829</code> (진실 투시 + 초기 해독제), <code>진실</code>, <code>해독</code>' +
+            (meta.geonwooUnlocked ? ', <code>건우</code>' : '') +
+            (meta.agaUnlocked ? ', <code>AGA</code>' : '') +
+          '</div>';
+        openModal(html);
+      }
+
+      /* Expose clean global handlers for mobile and desktop */
+      window.setGender = setGender;
+      window.setDiff = setDiff;
+      window.applySecretCode = applySecretCode;
+      window.toggleAgaOnTitle = toggleAgaOnTitle;
+      window.toggleAgaInGame = toggleAgaInGame;
+      window.startNewGame = startNewGame;
+      window.goToTitle = goToTitle;
+      window.setTab = setTab;
+      window.toggleCaution = toggleCaution;
+      window.manualSkipPhase = manualSkipPhase;
+      window.searchLocation = searchLocation;
+      window.conductResearch = conductResearch;
+      window.craftAntidote = craftAntidote;
+      window.selectSuspect = selectSuspect;
+      window.confirmEveningIsolation = confirmEveningIsolation;
+      window.triggerFinalEscape = triggerFinalEscape;
+      window.openInterview = openInterview;
+      window.setInterviewSubTab = setInterviewSubTab;
+      window.toggleGiftDrawer = toggleGiftDrawer;
+      window.chooseDialogue = chooseDialogue;
+      window.giveGift = giveGift;
+      window.mentionAntidote = mentionAntidote;
+      window.useAntidoteOn = useAntidoteOn;
+      window.openSaveLoadModal = openSaveLoadModal;
+      window.saveToSlot = saveToSlot;
+      window.loadFromSlot = loadFromSlot;
+      window.openRulesModal = openRulesModal;
+      window.openBonusModal = openBonusModal;
+      window.closeModal = closeModal;
+
+      updateTitleUI();
+    })();
+  </script>
+</body>
+</html>
